@@ -134,9 +134,13 @@ Perry's worked Markman application concerns the earlier abelian-sixfold construc
 - **L088:** [isogeny-stable semihomogeneous exclusion](../../work_packages/HC_R021_P4_ISOGENY_SEMIHOMOGENEOUS_EXCLUSION.md). RM-slope semihomogeneous-filtered two-term resolutions excluded; high-negative kernels outside this category.
 - **L089–L090:** [Serre-dual defect probes](../../work_packages/HC_R021_P4_SERRE_DUAL_DEFECT_PROBES.md). Rank20 nondegenerate ambient core, isotropic residuals, exact intrinsic normal edge and missing-probe quotient.
 
+- **L091:** [mixed normal edge and calibrated intrinsic probes](../../work_packages/HC_R021_P4_SPINOR_NORMAL_EDGE_EVALUATION.md). Normal edge equals contracted normalized Atiyah class; negative rank3 control has six normal-zero intrinsic defects with explicit dual detector recipe.
+- **L092:** [weighted normal defect](../../work_packages/HC_R021_P4_WEIGHTED_NORMAL_EDGE.md). Both weighted mixed directions have independent nonzero normal edges; endpoint transgression cannot remove middle line curvature.
+- **L093:** [rank-two symplectic cancellation](../../work_packages/HC_R021_P4_RANK_TWO_DUALITY_CANCELLATION.md). For actual normalized determinant-trivial rank2 and half-normal support, normal vanishing is sufficient for full cohomologically annihilating mixed vanishing by shifted transpose and scalar averaging. No rank20 target object yet.
+
 ## Smallest safe next tranche
 
-L088–L090: construct a genuinely different supported exact-character J beyond RM-slope semihomogeneous filtrations. Compute the actual normal edge p on both mixed actions; if zero, evaluate their functionals on B/p(U) via the intrinsic divisor Ext pairing. The L087 source defects are an equivalent full test. No new rank20 object, prescribed q, L021/Route G, all-orders or family coverage.
+Construct a genuinely different rank-two normalized F on a smooth ample support with the independent H³ correction and both actual Hamiltonian partial operators. L093 eliminates the additional intrinsic mixed test in this category; retain the six ordinary lifts, prescribed q, L021/Route G and all-orders/family obligations. Do not inflate rank or vary the L076 split weights. Seek a non-line middle curvature compensation with nonzero incoming cohomology or a different intrinsic construction. No new Hodge case.
 
 ## Material dependencies and boundaries
 
