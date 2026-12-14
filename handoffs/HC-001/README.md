@@ -138,9 +138,13 @@ Perry's worked Markman application concerns the earlier abelian-sixfold construc
 - **L092:** [weighted normal defect](../../work_packages/HC_R021_P4_WEIGHTED_NORMAL_EDGE.md). Both weighted mixed directions have independent nonzero normal edges; endpoint transgression cannot remove middle line curvature.
 - **L093:** [rank-two symplectic cancellation](../../work_packages/HC_R021_P4_RANK_TWO_DUALITY_CANCELLATION.md). For actual normalized determinant-trivial rank2 and half-normal support, normal vanishing is sufficient for full cohomologically annihilating mixed vanishing by shifted transpose and scalar averaging. No rank20 target object yet.
 
+- **L094–L096:** [HM exact-character non-line spinor](../../work_packages/HC_R021_P4_CURVED_HM_SPINOR.md), [actual incoming vanishing](../../work_packages/HC_R021_P4_CURVED_HM_COHOMOLOGY.md), [nonambient transfer equations](../../work_packages/HC_R021_P4_CURVED_MIDDLE_TRANSFER.md). HM branch exact rank22.
+- **L097–L098:** [charge-one nonzero incoming cohomology](../../work_packages/HC_R021_P4_NULL_CORRELATION_INCOMING.md), [endpoint cup screen](../../work_packages/HC_R021_P4_ENDPOINT_CUP_SCREEN.md). Nonzero group is insufficient: split/single-window finite pushforward has self-Ext² zero, and scalar endpoint products vanish. Charge-one rank22 for ordinary-lifting sections.
+- **L099:** [explicit charge-two two-window monad](../../work_packages/HC_R021_P4_TWO_WINDOW_MONAD.md). Actual one-window rank22 control; two-window geometry on exact auxiliary ray, six lifts for product sections which fail the endpoint cup. Full-section cup-map frontier remains open.
+
 ## Smallest safe next tranche
 
-Construct a genuinely different rank-two normalized F on a smooth ample support with the independent H³ correction and both actual Hamiltonian partial operators. L093 eliminates the additional intrinsic mixed test in this category; retain the six ordinary lifts, prescribed q, L021/Route G and all-orders/family obligations. Do not inflate rank or vary the L076 split weights. Seek a non-line middle curvature compensation with nonzero incoming cohomology or a different intrinsic construction. No new Hodge case.
+On the L099 two-window charge-two geometry, compute the actual scalar action H²(O_X)→Ext²(f_*M,f_*M) and its evaluation on full sections of P M outside the ample-factor generating subsystem. Require the dual endpoint image to contain both pure RM wedge directions, not merely dimension >=2. Check the six ordinary lifts for any new section, then solve T1/T2 and the remaining primitive equations; L093 removes the intrinsic defect after both normal operators. Do not resample the HM, charge-one or single-window controls. Prescribed q, L021/Route G, all-orders and family coverage remain open; no new Hodge case.
 
 ## Material dependencies and boundaries
 
