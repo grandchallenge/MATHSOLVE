@@ -2,7 +2,7 @@
 from random import Random
 from time import perf_counter
 from affine_continuation_sat import Circuit
-from hybrid_quadratic_sat import solve_hybrid
+from hybrid_quadratic_sat import solve_hybrid, walsh, inverse
 from conditional_layer_sat import solve_conditional, solve_auto, discover, Unsupported
 
 
@@ -38,6 +38,31 @@ def brute(c):
     return sum(c.evaluate(x) for x in range(1<<c.n))
 
 
+def reference_count(c):
+    """Second counting path: protected quadratic elimination at each boundary.
+    Shares discovered region coordinates, not the new character compiler."""
+    L,K,regions,unused,oraw,ogate,oc=discover(c)
+    b=len(L);total=0;calls=0
+    for s in range(1<<b):
+        d=[1]
+        for n,k,Q,_ in regions:
+            e=[0]*(1<<len(Q))
+            for y,mass in enumerate(d):
+                if not mass:
+                    continue
+                fixed=((1<<k)-1)<<n
+                value=(s|(y<<b))<<n
+                W=inverse(walsh(Q,n+k,fixed,value))
+                calls+=1<<len(Q)
+                assert sum(W)==1<<n
+                for z,w in enumerate(W):
+                    e[z]+=mass*w
+            d=e
+        total+=sum(m for z,m in enumerate(d)
+                   if oc ^ ((oraw&s).bit_count()&1) ^ ((ogate&z).bit_count()&1))
+    return total<<unused,calls
+
+
 def main():
     rng=Random(3821214)
     cases=matched=positive=0
@@ -66,6 +91,15 @@ def main():
     c.out=0
     z,x,s=solve_conditional(c)
     assert z==0 and x is None
+    # Every pair of raw spans is disjoint, but their three-way sum is dependent.
+    c=Circuit(2)
+    a=c.AND(2,1)
+    b=c.AND(4,a)
+    c.out=c.AND(2^4,b)
+    z,x,s=solve_conditional(c)
+    assert z==brute(c)==0 and x is None and s["shared"]==2
+    assert s["private_rank"]==0
+    print("THREE_WAY_CORRELATION",z,s,flush=True)
     c=Circuit(2)
     a=c.AND(2,4)
     b=c.AND(2,a)
@@ -90,6 +124,10 @@ def main():
     t=perf_counter();z,x,s=solve_conditional(c);dt=perf_counter()-t
     assert z>0 and c.evaluate(x) and z<=1<<c.n
     assert s["shared"]==2 and s["private_rank"]==192 and s["unused"]==3
+    t=perf_counter();zz,calls=reference_count(c);refdt=perf_counter()-t
+    assert zz==z
+    print("LARGE_SECOND_EXACT_PATH", "count",zz,"characters",calls,
+          "count_only_sec",round(refdt,6),flush=True)
     print("LARGE",c.n,len(c.gates),"count",z,"witness",x,"sec",round(dt,6),s,flush=True)
     print("PASS conditional layer replay",flush=True)
 
