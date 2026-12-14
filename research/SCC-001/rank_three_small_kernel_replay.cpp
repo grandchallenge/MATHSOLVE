@@ -19,7 +19,7 @@ int join(int a,int b){
 int rk(int a){return __builtin_ctz(__builtin_popcount(a));}
 int bit(int a,int u){return __builtin_parity(u&(a>>1))^(a&1);}
 int main(int argc,char**argv){
- int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k;
+ int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k; bool partition=argc>2; require(!partition||k==1,"partition mode requires k=1");
  vector<int>S;
  for(int a=1;a<256;a+=2)if(join(a,a)==a)S.push_back(a);
  require(S.size()==16,"all subspaces");
@@ -71,7 +71,7 @@ int main(int argc,char**argv){
  require(cellpass==(k==1?87297:129186)&&keys.size()==(k==1?846:614),"cell census");
  
  cout<<"flag profiles "<<flags<<" mass extensions "<<mass<<" cell extensions "<<cellpass<<" keys "<<keys.size()<<"\n";
- long long tuples=0,pass=0,edge_reject=0,phase_reject=0; map<pair<int,int>,long long> hist;
+ long long tuples=0,pass=0,edge_reject=0,phase_reject=0,partition_reject=0; map<pair<int,int>,long long> hist;
  for(const auto& key:keys){
   const auto &a=key.first,&u=key.second;
   int n=a.size(),m=u.size();
@@ -158,6 +158,18 @@ int main(int argc,char**argv){
       if(k==1&&active_singles==0&&big.size()==2&&active<=3){
        phase_reject++;continue;
       }
+      if(partition&&active_singles==0&&active==3&&big.size()==1&&total==8){
+       // Saturated partition: two quarter-cell supports and one half-cell.
+       // Common normal dimensions force all edges to intersect and the low
+       // pair's union deletion loss to be at least two.
+       vector<int>low;for(int j=0;j<m;j++)if(mass[j]==2)low.push_back(j);
+       require(low.size()==2,"saturated mass pattern");
+       int H=I[big[0]],B=I[low[0]],C0=I[low[1]];
+       int outside=w;for(int v=0;v<n;v++)if(!((B|C0)>>v&1))outside=join(outside,p[v]);
+       bool compatible=(H&B)&&(H&C0)&&(B&C0)&&rk(outside)<=1;
+       require(!compatible,"unexpected common-normal partition compatible envelope");
+       partition_reject++;continue;
+      }
       pass++;
       int singles=0;for(int j=0;j<m;j++)if(__builtin_popcount(I[j])==1)singles++;
       hist[{singles,m-singles}]++;
@@ -168,8 +180,9 @@ int main(int argc,char**argv){
   };
   spans(spans,0);
  }
- require(tuples==(k==1?842626:668756)&&edge_reject==0&&phase_reject==(k==1?456:0)&&pass==(k==1?15432:19344),"common span census");
+ require(tuples==(k==1?842626:668756)&&edge_reject==0&&phase_reject==(k==1?456:0)&&pass+partition_reject==(k==1?15432:19344),"common span census");
  if(k==1)require(!hist.count({0,1})&&!hist.count({0,2}),"one/two-edge sector excluded");
+ if(partition)require(partition_reject==336&&pass==15096&&!hist.count({0,3}),"common partition census");
  for(auto [key,v]:hist)cout<<key.first<<" singles "<<key.second<<" edges "<<v<<"\n";
- cout<<"span tuples "<<tuples<<" offset edge exclusions "<<edge_reject<<" quotient phase exclusions "<<phase_reject<<" remaining envelopes "<<pass<<"\nPASS\n";
+ cout<<"span tuples "<<tuples<<" offset edge exclusions "<<edge_reject<<" quotient phase exclusions "<<phase_reject<<" common partition exclusions "<<partition_reject<<" remaining envelopes "<<pass<<"\nPASS\n";
 }
