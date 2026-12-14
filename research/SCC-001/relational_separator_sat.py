@@ -76,8 +76,9 @@ def greedy_tree(F):
         k+=1
     return next(iter(active.values()))[0],rankwork
 
-def contract(c,tree,cap=None):
-    F=factors(c); m=len(F); D=c.n+len(c.gates)
+def contract_factors(F,D,tree,cap=None,leaf_cap=None):
+    """Nonnegative weighted factors (type 2 indexes integer weights)."""
+    m=len(F)
     if sorted(tree_leaves(tree))!=list(range(m)):raise ValueError("invalid factor tree")
     spans=[basis(f[0]) for f in F]
     stats={"width":0,"join_width":0,"rows":0,"transitions":0}
@@ -90,11 +91,15 @@ def contract(c,tree,cap=None):
         table=[None]*(1<<len(B))
         if isinstance(T,int):
             fc=coordinates(V,F[T][0])
+            if leaf_cap is not None and len(V)>leaf_cap:raise OverflowError("leaf cap")
             for z in range(1<<len(V)):
-                if leaf_ok(F[T],restrict(z,fc)):
+                key=restrict(z,fc)
+                weight=F[T][1][key] if F[T][2]==2 else int(leaf_ok(F[T],key))
+                if weight:
+                    assert weight>0
                     k=restrict(z,bc)
-                    if table[k] is not None: table[k]=(table[k][0]+1,table[k][1])
-                    else:table[k]=(1,z)
+                    if table[k] is not None: table[k]=(table[k][0]+weight,table[k][1])
+                    else:table[k]=(weight,z)
             stats["transitions"]+=1<<len(V)
         else:
             L,R=T; li=set(tree_leaves(L));ri=ids-li
@@ -122,6 +127,12 @@ def contract(c,tree,cap=None):
     if tab[0] is None:return 0,None,stats
     ct,z=tab[0]
     cols=tuple(sum(((row>>i)&1)<<j for j,row in enumerate(V)) for i in range(D))
-    witness=solve_image(cols,z)&((1<<c.n)-1)
-    assert c.evaluate(witness)==1
+    witness=solve_image(cols,z)
     return ct<<(D-len(V)),witness,stats
+
+def contract(c,tree,cap=None):
+    ct,x,stats=contract_factors(factors(c),c.n+len(c.gates),tree,cap)
+    if x is not None:
+        x&=(1<<c.n)-1
+        assert c.evaluate(x)==1
+    return ct,x,stats
