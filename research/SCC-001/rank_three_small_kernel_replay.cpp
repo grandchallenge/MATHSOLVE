@@ -1,0 +1,175 @@
+// Necessary-envelope census for rank-three zero-absent k=1,2.
+// Uses the flag enumeration of rank_three_affine_support_replay.cpp.
+// All span arithmetic in F2^3. See RANK_THREE_AFFINE_SUPPORT.md.
+#include <algorithm>
+#include <array>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <set>
+#include <utility>
+#include <vector>
+using namespace std;
+void require(bool ok,const char* msg){if(!ok){cerr<<msg<<"\n";exit(1);}}
+int join(int a,int b){
+ int c=0;
+ for(int i=0;i<8;i++)if(a>>i&1)for(int j=0;j<8;j++)if(b>>j&1)c|=1<<(i^j);
+ return c;
+}
+int rk(int a){return __builtin_ctz(__builtin_popcount(a));}
+int bit(int a,int u){return __builtin_parity(u&(a>>1))^(a&1);}
+int main(int argc,char**argv){
+ int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k;
+ vector<int>S;
+ for(int a=1;a<256;a+=2)if(join(a,a)==a)S.push_back(a);
+ require(S.size()==16,"all subspaces");
+ set<pair<vector<int>,vector<int>>> keys;
+ long long flags=0,mass=0,cellpass=0;
+ array<int,10>a{2,4,8};
+ auto rec=[&](auto&&self,int j,int lo)->void{
+  if(j<10){for(int x=lo;x<16;x++){a[j]=x;self(self,j+1,x);}return;}
+  int r=count_if(a.begin(),a.end(),[](int v){return v>1;});
+  if(r<6||r==10)return;
+  array<int,8>I{};
+  for(int u=0;u<8;u++)for(int i=0;i<10;i++)if(bit(a[i],u))I[u]|=1<<i;
+  vector<int>low;int support=0;
+  for(int u=0;u<8;u++){
+   int w=__builtin_popcount(I[u]);
+   if(w==0)return;
+   if(w<=2){low.push_back(u);support|=I[u];}
+  }
+  require(low.size()<=5,"support versus low flag lemma");
+  if(low.empty())return;
+  flags++;
+  for(int x=0;x<10;x++)for(int y=x;y<10;y++)for(int z=y;z<10;z++){
+   // 3 selected coordinates, at most 2 per pair, at least one outside support.
+   if(x==z||(a[x]>1&&a[y]>1&&a[z]>1))continue;
+   int total=0;array<int,8>m{};
+   for(int u:low){
+    int i=I[u];
+    m[u]=(__builtin_popcount(i)==1?2:1)<<((i>>x&1)+(i>>y&1)+(i>>z&1));
+    total+=m[u];
+   }
+   if(total<8)continue;
+   mass++;
+   for(int l:S){
+    if(rk(l)!=4-k)continue;
+    array<int,8>cells{};
+    // Each of 2^(k-1) cells requires cap units.
+    for(int u:low){int q=u;for(int v=0;v<8;v++)if(l>>v&1)q=min(q,u^v);cells[q]+=min(cap,m[u]);}
+    if(count_if(cells.begin(),cells.end(),[&](int v){return v>=cap;})!=(1<<(k-1)))continue;
+    cellpass++;
+    vector<int>b;
+    for(int i=0;i<10;i++)if(support>>i&1)b.push_back(a[i]);
+    sort(b.begin(),b.end());
+    keys.emplace(b,low);
+   }
+  }
+ };
+ rec(rec,3,0);
+ require(flags==39407&&mass==87297,"flag census");
+ require(cellpass==(k==1?87297:129186)&&keys.size()==(k==1?846:614),"cell census");
+ 
+ cout<<"flag profiles "<<flags<<" mass extensions "<<mass<<" cell extensions "<<cellpass<<" keys "<<keys.size()<<"\n";
+ long long tuples=0,pass=0,edge_reject=0,phase_reject=0; map<pair<int,int>,long long> hist;
+ for(const auto& key:keys){
+  const auto &a=key.first,&u=key.second;
+  int n=a.size(),m=u.size();
+  vector<int>p(n+1),I(m);
+  for(int j=0;j<m;j++)for(int i=0;i<n;i++)if(bit(a[i],u[j]))I[j]|=1<<i;
+  auto spans=[&](auto&&self,int i)->void{
+   if(i<n){
+    for(int s:S)if(rk(s)<=2){
+     bool ok=true;
+     for(int j=0;j<8;j++)if((s>>j&1)&&__builtin_parity(j&(a[i]>>1)))ok=false;
+     if(ok){p[i]=s;self(self,i+1);}
+    }
+    return;
+   }
+   // Necessary chronology on the retained endpoints. Outside positions relaxed.
+   int done=0;
+   for(int rep=0;rep<n;rep++)for(int j=0;j<n;j++)if(!(done>>j&1)){
+    bool ok=true;
+    for(int l=0;l<n;l++)if(!(done>>l&1))for(int v=0;v<8;v++)
+     if((p[j]>>v&1)&&__builtin_parity(v&(a[l]>>1)))ok=false;
+    if(ok)done|=1<<j;
+   }
+   if(done!=(1<<n)-1)return;
+   for(int w:S){
+    p[n]=w;
+    int all=1;for(int s:p)all=join(all,s);
+    if(all!=255)continue;
+    bool ok=true;
+    for(int j=0;j<n;j++)if(rk(p[j])<=1){
+     int c=1;for(int l=0;l<=n;l++)if(l!=j)c=join(c,p[l]);
+     if(c!=255)ok=false;
+    }
+    if(!ok)continue;
+    bool unitok=true;
+    for(int j=0;j<m;j++)for(int l=0;l<j;l++){
+     int diff=I[j]^I[l];
+     if(__builtin_popcount(diff)==1){
+      int e=__builtin_ctz(diff);
+      int c=1;for(int v=0;v<=n;v++)if(v!=e)c=join(c,p[v]);
+      if(rk(p[e])!=2||rk(c)!=3)unitok=false;
+     }
+    }
+    if(!unitok)continue;
+    tuples++;
+    vector<int>C(m),d(m);
+    for(int j=0;j<m;j++){
+     int c=w;for(int l=0;l<n;l++)if(!(I[j]>>l&1))c=join(c,p[l]);
+     C[j]=c;d[j]=3-rk(c);
+    }
+    // The actual affine offset is unknown: enumerate all eight choices.
+    if(any_of(d.begin(),d.end(),[](int x){return x==3;}))continue;
+    for(int b=0;b<8;b++){
+     vector<int>mass(m);
+     for(int j=0;j<m;j++){
+      if(!(C[j]>>(u[j]^b)&1))continue;
+      // A singleton may have a two-dimensional symplectic fibre.
+      if(__builtin_popcount(I[j])==1)mass[j]=min(cap,2<<d[j]);
+      else if(d[j]<=min(2,4-k))mass[j]=min(cap,1<<d[j]);
+     }
+     vector<int>big;
+     for(int j=0;j<m;j++)if(__builtin_popcount(I[j])==2&&mass[j]==4)big.push_back(j);
+     bool edgeok=true;
+     for(int j:big)for(int l:big)if(j<l){
+      int common=I[j]&I[l], diff=I[j]^I[l];
+      if(__builtin_popcount(common)!=1||C[j]!=C[l]||
+         C[j]!=(1|(1<<(u[j]^u[l]))))edgeok=false;
+      for(int v=0;v<n;v++)if(diff>>v&1)if(p[v]!=1)edgeok=false;
+     }
+     if(!edgeok){edge_reject++;continue;}
+     int total=0;for(int v:mass)total+=v;
+     if(total<8)continue;
+     for(int l:S){
+    if(rk(l)!=4-k)continue;
+      array<int,8>cells{};
+      for(int j=0;j<m;j++){int q=u[j];for(int v=0;v<8;v++)if(l>>v&1)q=min(q,u[j]^v);cells[q]+=mass[j];}
+      if(count_if(cells.begin(),cells.end(),[&](int x){return x>=cap;})!=(1<<(k-1)))continue;
+      // With only attainable edges, two d=2 projected hyperplanes are
+      // nonparallel for k=1. A third edge of mass <=2 cannot repair their XOR.
+      // The two-edge case needs both large; with 3 edges and 2 large also exclude.
+      int active=0, active_singles=0;
+      for(int j=0;j<m;j++)if(mass[j]){
+       active++; if(__builtin_popcount(I[j])==1)active_singles++;
+      }
+      if(k==1&&active_singles==0&&big.size()==2&&active<=3){
+       phase_reject++;continue;
+      }
+      pass++;
+      int singles=0;for(int j=0;j<m;j++)if(__builtin_popcount(I[j])==1)singles++;
+      hist[{singles,m-singles}]++;
+
+     }
+    }
+   }
+  };
+  spans(spans,0);
+ }
+ require(tuples==(k==1?842626:668756)&&edge_reject==0&&phase_reject==(k==1?456:0)&&pass==(k==1?15432:19344),"common span census");
+ if(k==1)require(!hist.count({0,1})&&!hist.count({0,2}),"one/two-edge sector excluded");
+ for(auto [key,v]:hist)cout<<key.first<<" singles "<<key.second<<" edges "<<v<<"\n";
+ cout<<"span tuples "<<tuples<<" offset edge exclusions "<<edge_reject<<" quotient phase exclusions "<<phase_reject<<" remaining envelopes "<<pass<<"\nPASS\n";
+}
