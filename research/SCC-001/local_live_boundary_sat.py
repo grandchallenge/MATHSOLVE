@@ -7,8 +7,9 @@ from hybrid_quadratic_sat import affine, product
 from conditional_layer_sat import indices, dot, prepare, Unsupported
 
 
-def discover(c, cap=12):
-    """Depth layers, exact two-sided raw intersections, future gate projections.
+def discover(c, cap=12, stages=None):
+    """Depth layers (default) or supplied legal antichain stages.
+    Exact two-sided raw intersections and future gate projections.
     The output is a final one-bit linear response, including zero-gate cases.
     """
     n, t = c.n, len(c.gates)
@@ -26,6 +27,15 @@ def discover(c, cap=12):
         layers[d].append(j)
     if not 0 <= c.out < 1 << (n+1+t):
         raise ValueError("invalid output")
+    if stages is not None:
+        layers = [list(G) for G in stages]
+        if any(not G for G in layers) or sorted(j for G in layers for j in G) != list(range(t)):
+            raise ValueError("schedule must partition gates into nonempty stages")
+        done = 0
+        for G in layers:
+            if any(gate(a | b) & ~done for j in G for a,b in [c.gates[j]]):
+                raise ValueError("schedule must respect all gate dependencies")
+            done |= sum(1<<j for j in G)
     layers.append([])
     rows = [[a for j in G for a in c.gates[j]] for G in layers[:-1]] + [[c.out]]
     P = [basis(raw(a) for a in R) for R in rows]
@@ -81,8 +91,8 @@ def discover(c, cap=12):
     return tuple(K),regions,n-len(K),widths
 
 
-def solve_local(c,cap=12):
-    K,regions,unused,widths = discover(c,cap)
+def solve_local(c,cap=12,stages=None):
+    K,regions,unused,widths = discover(c,cap,stages)
     stats = dict(characters=0,response_rows=0,witness_characters=0,
                  witness_rows=0,transitions=0,regions=len(regions),
                  raw_width=max(b for b,g in widths),
