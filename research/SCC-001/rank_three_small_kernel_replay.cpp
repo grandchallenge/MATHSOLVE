@@ -7,6 +7,7 @@
 #include <iostream>
 #include <map>
 #include <set>
+#include <string>
 #include <utility>
 #include <vector>
 using namespace std;
@@ -19,7 +20,7 @@ int join(int a,int b){
 int rk(int a){return __builtin_ctz(__builtin_popcount(a));}
 int bit(int a,int u){return __builtin_parity(u&(a>>1))^(a&1);}
 int main(int argc,char**argv){
- int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k; bool partition=argc>2; require(!partition||k==1,"partition mode requires k=1");
+ int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k; bool edgeonly=argc>2&&string(argv[argc-1])=="edgeonly"; bool partition=k==1&&argc>2; require(k==1||argc<=2||edgeonly,"partition mode requires k=1");
  vector<int>S;
  for(int a=1;a<256;a+=2)if(join(a,a)==a)S.push_back(a);
  require(S.size()==16,"all subspaces");
@@ -71,7 +72,7 @@ int main(int argc,char**argv){
  require(cellpass==(k==1?87297:129186)&&keys.size()==(k==1?846:614),"cell census");
  
  cout<<"flag profiles "<<flags<<" mass extensions "<<mass<<" cell extensions "<<cellpass<<" keys "<<keys.size()<<"\n";
- long long tuples=0,pass=0,edge_reject=0,phase_reject=0,partition_reject=0; map<pair<int,int>,long long> hist;
+ long long tuples=0,pass=0,edge_reject=0,phase_reject=0,partition_reject=0,edgeonly_reject=0,edgeonly_seen=0; map<pair<int,int>,long long> hist; map<vector<int>,long long> edgepatterns;
  for(const auto& key:keys){
   const auto &a=key.first,&u=key.second;
   int n=a.size(),m=u.size();
@@ -170,6 +171,41 @@ int main(int argc,char**argv){
        require(!compatible,"unexpected common-normal partition compatible envelope");
        partition_reject++;continue;
       }
+      if(edgeonly&&active_singles==0){
+       edgeonly_seen++;
+       require(total==8,"saturated total edge mass");
+       vector<vector<int>> patterns;
+       for(int q=0;q<8;q++){
+        vector<int> h;
+        for(int j=0;j<m;j++)if(mass[j]){
+         int v=u[j];for(int x=0;x<8;x++)if(l>>x&1)v=min(v,u[j]^x);
+         if(v==q)h.push_back(mass[j]);
+        }
+        if(h.empty())continue;
+        int sum=0;for(int x:h)sum+=x;require(sum==cap,"saturated cell mass");
+        sort(h.begin(),h.end());patterns.push_back(h);
+       }
+       sort(patterns.begin(),patterns.end());vector<int> key;
+       for(auto h:patterns){key.insert(key.end(),h.begin(),h.end());key.push_back(0);}
+       edgepatterns[key]++;
+       if(k==1){
+        require(key==vector<int>({1,1,1,1,4,0})&&active==5&&big.size()==1,"five-edge saturation");
+        int H=I[big[0]];bool found=false;
+        for(int j=0;j<m;j++)for(int v=j+1;v<m;v++)
+         if(mass[j]==1&&mass[v]==1&&!(H&I[j])&&!(H&I[v])&&!(I[j]&I[v]))found=true;
+        require(found,"disjoint matching containing half edge");
+        edgeonly_reject++;continue;
+       }
+       bool bad=false;
+       for(int j=0;j<m;j++)for(int v=j+1;v<m;v++)if(mass[j]&&mass[v]&&(l>>(u[j]^u[v])&1)){
+        int outside=w;for(int x=0;x<n;x++)if(!((I[j]|I[v])>>x&1))outside=join(outside,p[x]);
+        int normaldim=2*__builtin_popcount(I[j]&I[v])+3-rk(outside)-d[j]-d[v];
+        require(normaldim>=0,"nonnegative common normal dimension");
+        if(!normaldim)bad=true;
+       }
+       require(bad==(key==vector<int>({1,1,1,1,0,4,0})),"k2 common-normal exclusion classification");
+       if(bad){edgeonly_reject++;continue;}
+      }
       pass++;
       int singles=0;for(int j=0;j<m;j++)if(__builtin_popcount(I[j])==1)singles++;
       hist[{singles,m-singles}]++;
@@ -180,9 +216,16 @@ int main(int argc,char**argv){
   };
   spans(spans,0);
  }
- require(tuples==(k==1?842626:668756)&&edge_reject==0&&phase_reject==(k==1?456:0)&&pass+partition_reject==(k==1?15432:19344),"common span census");
+ require(tuples==(k==1?842626:668756)&&edge_reject==0&&phase_reject==(k==1?456:0)&&pass+partition_reject+edgeonly_reject==(k==1?15432:19344),"common span census");
  if(k==1)require(!hist.count({0,1})&&!hist.count({0,2}),"one/two-edge sector excluded");
- if(partition)require(partition_reject==336&&pass==15096&&!hist.count({0,3}),"common partition census");
+ if(partition)require(partition_reject==336&&pass+edgeonly_reject==15096&&!hist.count({0,3}),"common partition census");
+ if(edgeonly){
+  require(edgeonly_reject==432&&edgeonly_seen==(k==1?432:2928)&&pass==(k==1?14664:18912),"edge-only census");
+  map<vector<int>,long long> expected=k==1?map<vector<int>,long long>{{{1,1,1,1,4,0},432}}:map<vector<int>,long long>{{{4,0,4,0},1824},{{2,2,0,4,0},672},{{1,1,1,1,0,4,0},432}};
+  require(edgepatterns==expected,"edge-only pattern census");
+  for(auto [key,v]:edgepatterns){cout<<"edge cell masses ";for(int x:key)cout<<x<<",";cout<<" : "<<v<<"\n";}
+  cout<<"edge-only seen "<<edgeonly_seen<<" excluded "<<edgeonly_reject<<"\n";
+ }
  for(auto [key,v]:hist)cout<<key.first<<" singles "<<key.second<<" edges "<<v<<"\n";
  cout<<"span tuples "<<tuples<<" offset edge exclusions "<<edge_reject<<" quotient phase exclusions "<<phase_reject<<" common partition exclusions "<<partition_reject<<" remaining envelopes "<<pass<<"\nPASS\n";
 }
