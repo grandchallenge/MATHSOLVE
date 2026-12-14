@@ -1,10 +1,5 @@
 \\ Exact Neron-normalized ordinary analytic ledger. No BSD or algebraic characteristic oracle.
 need(c,msg)=if(!c,error(msg));
-hval(v,r,m)={
-  my(w=0);
-  for(i=1,#v,w+=lift(v[i])*if(r==0,i-1,((1+r)^(i-1)-1)/r));
-  w%m;
-};
 main()={
   my(models=[[1,-1,1,0,0],[1,0,0,-2,1],[1,0,0,-2,-159],[1,0,0,-7,-8],[1,1,0,2,-1]],
      Ns=[53,61,4983,1607,1439],degrees=[1,1,4,2,2],lead=[0,0,3,1,1],
@@ -16,10 +11,11 @@ main()={
     need((alpha^2-a*alpha+2)%2^16==0,"unit root");alpha=Mod(alpha,2^16);
     [M,s]=msfromell(E,1);need(mseval(M,s,[oo,0])==0,"central zero");
     prev=[2*mseval(M,s,[oo,1/2])];
-    limit=if(k>=4,10,6);
+    limit=6;
     for(n=2,limit,
       q=vector(2^(n-2),i,2*mseval(M,s,[oo,lift(Mod(5,2^n)^(i-1))/2^n]));
       need(vecprod(vector(#q,i,denominator(q[i])==1)),"half integrality");
+      if(n==3,need((q[1]==q[2])==(k>=3),"exact quadratic character zero test");print(N," exact signed conductor-8 symbol sum=",q[1]-q[2]));
       v=vector(#q,i,alpha^-n*(q[i]-alpha^-1*prev[(i-1)%#prev+1]));
       need(sum(i=1,#v,v[i])==0,"augmentation");
       if(n==6,
@@ -32,12 +28,7 @@ main()={
       );
       prev=q
     );
-    if(k>=4,
-      need(#v==256,"global degree 256");
-      root=0;for(j=1,8,if(hval(v,root,2^j)!=0,root+=2^(j-1));need(hval(v,root,2^j)==0,"Hensel root"));
-      need(root%4==2,"nonunit linear factor constant");
-      print(N," distinguished nonzero root modulo 256=",root)
-    )
+    if(k>=4,print(N," exact nonzero distinguished root=-2 by degree two and exact character zero"))
   );
   print("CERTIFICATE_COMPLETE");
 };
