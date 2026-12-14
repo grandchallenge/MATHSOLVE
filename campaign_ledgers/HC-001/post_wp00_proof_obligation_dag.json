@@ -527,7 +527,7 @@
     },
     {
       "id": "HC-R021-P4-A3",
-      "statement": "L091–L093 evaluate all spinor normal/intrinsic defects; rank-two determinant-trivial half-normal support has exact mixed vanishing iff normal operator exists for a cohomological annihilator. Construct genuine new rank-two geometry on exact secant ray with both contracted Atiyah classes zero and six ordinary lifts; weighted spinor normal defects cannot be cured by intrinsic correction, Sym² cannot substitute. Prescribed q, rank20 and L021/Route G open.",
+      "statement": "L094–L099 construct and evaluate genuine non-line rank-two spinors on exact auxiliary rays: HM, charge-one, and single-window charge-two controls have rank22. Nonzero incoming H² is insufficient; need actual endpoint cup image containing both pure RM wedge directions. Two-window charge-two monad is actual and regular, but ample-factor sections fail; evaluate pushed-forward scalar action and full sections outside that subsystem, their six ordinary lifts, T1/T2 and residual primitive equations. Prescribed q, rank20 and L021/Route G remain open.",
       "status": "open"
     },
     {
@@ -594,6 +594,36 @@
       "id": "HC-P04",
       "statement": "Universal rational cycle-class surjectivity remains outside this restricted tranche.",
       "status": "open"
+    },
+    {
+      "id": "HC-R021-L94",
+      "status": "complete_solve_not_certified",
+      "statement": "Actual HM Sym³ symplectic rank-four middle and smooth normalized rank-two exact auxiliary secant spinor; six ordinary lifts."
+    },
+    {
+      "id": "HC-R021-L95",
+      "status": "complete_solve_not_certified",
+      "statement": "On the specified HM branch finite pushforward has single mixed window and splits into Omega² and lines; actual abelian-surface argument gives H²(PM)=H²(PM^-1)=0."
+    },
+    {
+      "id": "HC-R021-L96",
+      "status": "complete_solve_not_certified",
+      "statement": "Necessary nonambient curvature-transfer equations T1/T2 on actual cup maps; HM branch has independent mixed normal defects and exact rank22."
+    },
+    {
+      "id": "HC-R021-L97",
+      "status": "complete_solve_not_certified",
+      "statement": "Actual charge-one null-correlation middle with nonzero incoming H²(PM^-1)=H^0(3C-M); exact auxiliary character and ordinary lifts."
+    },
+    {
+      "id": "HC-R021-L98",
+      "status": "complete_solve_not_certified",
+      "statement": "Endpoint cup screen: trace of middle transfer needs both pure RM directions in scalar endpoint image; split and single-window f_*M have Ext²=0. Charge-one rank22 despite nonzero incoming group."
+    },
+    {
+      "id": "HC-R021-L99",
+      "status": "complete_solve_not_certified",
+      "statement": "Actual charge-two symplectic monad with one/two mixed-index windows; exact rational single-window cohomology check and rank22; two-window full-section cup-map frontier remains open."
     }
   ],
   "edges": [
@@ -1527,6 +1557,50 @@
     ],
     [
       "HC-R021-L093",
+      "HC-R021-P4-A3"
+    ],
+    [
+      "HC-R021-L093",
+      "HC-R021-L94"
+    ],
+    [
+      "HC-R021-L088",
+      "HC-R021-L94"
+    ],
+    [
+      "HC-R021-L94",
+      "HC-R021-L95"
+    ],
+    [
+      "HC-R021-L95",
+      "HC-R021-L96"
+    ],
+    [
+      "HC-R021-L092",
+      "HC-R021-L96"
+    ],
+    [
+      "HC-R021-L96",
+      "HC-R021-L97"
+    ],
+    [
+      "HC-R021-L97",
+      "HC-R021-L98"
+    ],
+    [
+      "HC-R021-L96",
+      "HC-R021-L98"
+    ],
+    [
+      "HC-R021-L95",
+      "HC-R021-L98"
+    ],
+    [
+      "HC-R021-L98",
+      "HC-R021-L99"
+    ],
+    [
+      "HC-R021-L99",
       "HC-R021-P4-A3"
     ]
   ],
