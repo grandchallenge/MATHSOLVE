@@ -20,7 +20,7 @@ int join(int a,int b){
 int rk(int a){return __builtin_ctz(__builtin_popcount(a));}
 int bit(int a,int u){return __builtin_parity(u&(a>>1))^(a&1);}
 int main(int argc,char**argv){
- int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k; bool edgeonly=argc>2&&string(argv[argc-1])=="edgeonly"; bool partition=k==1&&argc>2; require(k==1||argc<=2||edgeonly,"partition mode requires k=1");
+ int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k; string mode=argc>2?argv[argc-1]:""; bool massonly=mode=="overlap-mass", satonly=mode=="overlap-saturated", momentonly=mode=="overlap-moment"; bool overlap=mode=="overlap"||massonly||satonly||momentonly; require(!overlap||k==1,"overlap mode k=1"); bool edgeonly=overlap||(argc>2&&string(argv[argc-1])=="edgeonly"); bool partition=k==1&&argc>2; require(k==1||argc<=2||edgeonly,"partition mode requires k=1");
  vector<int>S;
  for(int a=1;a<256;a+=2)if(join(a,a)==a)S.push_back(a);
  require(S.size()==16,"all subspaces");
@@ -72,7 +72,7 @@ int main(int argc,char**argv){
  require(cellpass==(k==1?87297:129186)&&keys.size()==(k==1?846:614),"cell census");
  
  cout<<"flag profiles "<<flags<<" mass extensions "<<mass<<" cell extensions "<<cellpass<<" keys "<<keys.size()<<"\n";
- long long tuples=0,pass=0,edge_reject=0,phase_reject=0,partition_reject=0,edgeonly_reject=0,edgeonly_seen=0; map<pair<int,int>,long long> hist; map<vector<int>,long long> edgepatterns;
+ long long tuples=0,pass=0,edge_reject=0,phase_reject=0,partition_reject=0,edgeonly_reject=0,edgeonly_seen=0,overlap_reject=0,zero_first=0,nonzero_first=0; map<pair<int,int>,long long> hist; map<vector<int>,long long> edgepatterns;
  for(const auto& key:keys){
   const auto &a=key.first,&u=key.second;
   int n=a.size(),m=u.size();
@@ -206,6 +206,53 @@ int main(int argc,char**argv){
        require(bad==(key==vector<int>({1,1,1,1,0,4,0})),"k2 common-normal exclusion classification");
        if(bad){edgeonly_reject++;continue;}
       }
+      if(overlap){
+       vector<int> singles,edges;for(int j=0;j<m;j++)if(mass[j]){if(__builtin_popcount(I[j])==1)singles.push_back(j);else edges.push_back(j);}
+       require(singles.size()<=3,"at most three attainable singleton flags");
+       auto hi=[&](int j,int v){int out=w;for(int x=0;x<n;x++)if(!((I[j]|I[v])>>x&1))out=join(out,p[x]);return 2*__builtin_popcount(I[j]&I[v])+3-rk(out)-d[j]-d[v];};
+       bool any=false,zero=false,nonzero=false;
+       // The masks below are a relaxation of actual common K0 projections.
+       for(int mask=0;mask<(1<<n);mask++){
+        vector<int> touched,untouched;bool valid=true;
+        for(int j:singles){if(I[j]&mask){if(d[j]>1)valid=false;touched.push_back(j);}else untouched.push_back(j);}
+        if(!valid||touched.size()==1)continue;
+        // Mod-four cancellation of singleton +/-2 terms. At most three.
+        if(touched.size()==2){int j=touched[0],v=touched[1];if(d[j]!=d[v]||(d[j]==0&&hi(j,v)==0))continue;}
+        if(touched.size()==3){int full=0;vector<int> halves;for(int j:touched){if(d[j]==1)full++;else halves.push_back(j);}if(full!=0&&(full!=1||hi(halves[0],halves[1])==0))continue;}
+        // Nonzero touching case: keep generous mass envelope, including carry.
+        if(!touched.empty()){
+         int upper=0;for(int j:singles)upper+=mass[j];for(int j:edges)if(I[j]&mask)upper+=mass[j];
+         if(upper>=8){any=nonzero=true;break;}continue;
+        }
+        // Every packet now equals 4 times an affine indicator modulo eight.
+        // Singleton phase: zero/full/half support, allowing independently chosen
+        // modes (actual common phase only more restrictive). Edges: on/off fixed
+        // by projection of the shared kernel line.
+        vector<int> ids,co,extra;
+        for(int j:edges)if(I[j]&mask){ids.push_back(j);co.push_back(3-d[j]);extra.push_back(0);}
+        auto phases=[&](auto&&self,int q)->bool{
+         if(q<(int)untouched.size()){
+          int j=untouched[q];if(self(self,q+1))return true;
+          for(int e=0;e<=1;e++){ids.push_back(j);co.push_back(2-d[j]+e);extra.push_back(e);if(self(self,q+1))return true;ids.pop_back();co.pop_back();extra.pop_back();}return false;
+         }
+         // Units: measure 1/8, pair intersections in 1/64.
+         int sum=0;for(int c:co)sum+=8>>c;if(sum<8)return false;
+         int s=ids.size(),pairs=0;
+         for(int i=0;i<s;i++){
+          int supply=0;
+          for(int v=0;v<s;v++)if(i!=v){int h=hi(ids[i],ids[v]);require(h>=0,"normal dimension");int bound=min({co[i],co[v],h+extra[i]+extra[v]});supply+=(1<<bound)-1;if(i<v&&bound==0)pairs+=(8>>co[i])*(8>>co[v]);}
+          if(!massonly&&!momentonly&&(!satonly||sum==8)&&(8>>co[i])>sum-8 && supply<(1<<co[i])-1)return false;
+         }
+         // c(x) odd, <=s: binom(c,2)<=largest odd<=s times (c-1)/2.
+         int odd=s%2?s:s-1;if(!massonly&&(!satonly||sum==8)&&pairs>4*odd*(sum-8))return false;
+         return true;
+        };
+        if(phases(phases,0)){any=zero=true;break;}
+       }
+       if(!any){overlap_reject++;continue;}
+       if(zero)zero_first++;
+       if(nonzero)nonzero_first++;
+      }
       pass++;
       int singles=0;for(int j=0;j<m;j++)if(__builtin_popcount(I[j])==1)singles++;
       hist[{singles,m-singles}]++;
@@ -216,16 +263,18 @@ int main(int argc,char**argv){
   };
   spans(spans,0);
  }
- require(tuples==(k==1?842626:668756)&&edge_reject==0&&phase_reject==(k==1?456:0)&&pass+partition_reject+edgeonly_reject==(k==1?15432:19344),"common span census");
+ require(tuples==(k==1?842626:668756)&&edge_reject==0&&phase_reject==(k==1?456:0)&&pass+partition_reject+edgeonly_reject+overlap_reject==(k==1?15432:19344),"common span census");
  if(k==1)require(!hist.count({0,1})&&!hist.count({0,2}),"one/two-edge sector excluded");
- if(partition)require(partition_reject==336&&pass+edgeonly_reject==15096&&!hist.count({0,3}),"common partition census");
+ if(partition)require(partition_reject==336&&pass+edgeonly_reject+overlap_reject==15096&&!hist.count({0,3}),"common partition census");
  if(edgeonly){
-  require(edgeonly_reject==432&&edgeonly_seen==(k==1?432:2928)&&pass==(k==1?14664:18912),"edge-only census");
+  require(edgeonly_reject==432&&edgeonly_seen==(k==1?432:2928)&&pass+overlap_reject==(k==1?14664:18912),"edge-only census");
   map<vector<int>,long long> expected=k==1?map<vector<int>,long long>{{{1,1,1,1,4,0},432}}:map<vector<int>,long long>{{{4,0,4,0},1824},{{2,2,0,4,0},672},{{1,1,1,1,0,4,0},432}};
   require(edgepatterns==expected,"edge-only pattern census");
   for(auto [key,v]:edgepatterns){cout<<"edge cell masses ";for(int x:key)cout<<x<<",";cout<<" : "<<v<<"\n";}
   cout<<"edge-only seen "<<edgeonly_seen<<" excluded "<<edgeonly_reject<<"\n";
  }
+ if(overlap)require(pass==(massonly?14664:satonly?4800:3936)&&zero_first+nonzero_first==pass,"overlap ablation census");
+ if(overlap)cout<<"overlap exclusions "<<overlap_reject<<" remaining "<<pass<<" zero-touch first witnesses "<<zero_first<<" nonzero-touch first witnesses "<<nonzero_first<<"\n";
  for(auto [key,v]:hist)cout<<key.first<<" singles "<<key.second<<" edges "<<v<<"\n";
  cout<<"span tuples "<<tuples<<" offset edge exclusions "<<edge_reject<<" quotient phase exclusions "<<phase_reject<<" common partition exclusions "<<partition_reject<<" remaining envelopes "<<pass<<"\nPASS\n";
 }
