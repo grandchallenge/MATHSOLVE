@@ -61,7 +61,7 @@ def inverse(a):
     assert all(v>=0 and v%len(a)==0 for v in a)
     return [v//len(a) for v in a]
 
-def find_private_groups(c,bank=None):
+def find_private_groups(c,bank=None,promoted=()):
     """Group a gate-independent bank by connected raw quotient support."""
     n=c.n;low=(1<<n)-1;t=len(c.gates)
     if bank is None:
@@ -75,6 +75,10 @@ def find_private_groups(c,bank=None):
     bs=set(bank);other=[j for j in range(t) if j not in bs]
     rows=[a for j in other for a in c.gates[j]]+[c.out]
     L=basis((a>>1)&low for a in rows)
+    promoted=tuple(promoted)
+    if any(not isinstance(v,int) or not 0<v<=low for v in promoted):
+        raise ValueError("invalid promoted raw form")
+    L=basis(L+promoted)
     raw={j:tuple((a>>1)&low for a in c.gates[j]) for j in bank}
     quotient={j:tuple(reduce_coset(a,L) for a in raw[j]) for j in bank}
     # Choose original projected rows, not echelon vectors: row-reduced
@@ -113,9 +117,9 @@ def choose_conditional_bank(c):
         blocked|=(a|b)>>(c.n+1)
     return sorted(bank)
 
-def build(c,response_cap=12,bank=None):
+def build(c,response_cap=12,bank=None,promoted=(),structure_only=False):
     n=c.n;low=(1<<n)-1
-    L,other,groups,rows,raw=find_private_groups(c,bank)
+    L,other,groups,rows,raw=find_private_groups(c,bank,promoted)
     F=[];records=[];nextbit=len(L)+len(other);total_calls=0
     gp={j:1<<(len(L)+i) for i,j in enumerate(other)}
     def retained_form(mask):
@@ -130,7 +134,7 @@ def build(c,response_cap=12,bank=None):
         U=basis((a>>(n+1))&mask for a in rows);b=len(U)
         C=basis(a>>(n+1) for j in G for a in c.gates[j])
         h=len(C);boundary=d+h
-        if boundary+b>response_cap:raise OverflowError("quadratic response cap")
+        if not structure_only and boundary+b>response_cap:raise OverflowError("quadratic response cap")
         def local_form(raw_coord,gate_mask,const):
             # raw boundary, incoming gate forms, private raw coordinates.
             v=(raw_coord&((1<<d)-1))|((raw_coord>>d)<<(d+h))
@@ -148,11 +152,13 @@ def build(c,response_cap=12,bank=None):
                 if u>>j&1:p^=gatepoly[j]
             polys.append(p)
         forms=coordinates(L,B)+tuple(retained_form(v) for v in C)+tuple(1<<(nextbit+i) for i in range(b))
-        weights=[0]*(1<<(boundary+b))
-        for y in range(1<<boundary):
-            a=inverse(walsh(polys,r+h,(1<<boundary)-1,y));total_calls+=1<<b
-            assert sum(a)==1<<(r-d)
-            for z,count in enumerate(a):weights[y|(z<<boundary)]=count
+        weights=[]
+        if not structure_only:
+            weights=[0]*(1<<(boundary+b))
+            for y in range(1<<boundary):
+                a=inverse(walsh(polys,r+h,(1<<boundary)-1,y));total_calls+=1<<b
+                assert sum(a)==1<<(r-d)
+                for z,count in enumerate(a):weights[y|(z<<boundary)]=count
         F.append((forms,tuple(weights),2))
         records.append((G,V,d,U,tuple(polys),nextbit,forms,C))
         nextbit+=b
@@ -172,9 +178,9 @@ def build(c,response_cap=12,bank=None):
     assert free>=0
     return F,D,L,records,free,total_calls
 
-def solve_hybrid(c,response_cap=12,separator_cap=12,bank=None):
-    F,D,L,records,free,calls=build(c,response_cap,bank)
-    tr,work=greedy_tree(F)
+def solve_hybrid(c,response_cap=12,separator_cap=12,bank=None,promoted=(),tree=None):
+    F,D,L,records,free,calls=build(c,response_cap,bank,promoted)
+    tr,work=greedy_tree(F) if tree is None else (tree,0)
     count,z,stats=contract_factors(F,D,tr,cap=separator_cap,leaf_cap=max(3,response_cap))
     stats.update(rank_tests=work,gauss_calls=calls,groups=len(records),
                  reduced_factors=len(F),private_rank=sum(len(V)-d for _,V,d,*_ in records),
