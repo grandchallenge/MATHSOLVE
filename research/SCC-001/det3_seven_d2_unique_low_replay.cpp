@@ -16,7 +16,7 @@ int sw(int x){return ((x&0x1555)<<1)|((x&0x2aaa)>>1);}
 template<int N> struct B{
     array<U64,N>a{};int d=0;
     U64 rem(U64 x)const{for(int i=N-1;i>=0;i--)if(x>>i&1)x^=a[i];return x;}
-    void add(U64 x){assert(N==64||!(x>>N));for(int i=N-1;i>=0;i--)if(x>>i&1){
+    void add(U64 x){if constexpr(N<64){assert(!(x>>N));}for(int i=N-1;i>=0;i--)if(x>>i&1){
         if(a[i])x^=a[i];else{a[i]=x;d++;return;}}assert(!x);}
     vector<U64>vs()const{vector<U64>v;for(auto x:a)if(x)v.push_back(x);return v;}
 };
