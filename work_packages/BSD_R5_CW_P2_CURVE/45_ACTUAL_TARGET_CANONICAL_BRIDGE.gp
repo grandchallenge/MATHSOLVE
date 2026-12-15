@@ -3,6 +3,26 @@
 need(c,msg)=if(!c,error(msg));
 qvec(s,B)=Vec(s+O(x^B),-B)~;
 qmatrix(v,B)=Mat(vector(#v,i,qvec(v[i],B)));
+gindex(a,m)={
+ for(i=0,m/4-1,if(Mod(5,m)^i==Mod(a,m)||Mod(5,m)^i==Mod(-a,m),return(i)));
+ error("cyclotomic index");
+};
+checksource(E,N,k)={
+ my(A=[97,31][k],a=[1,3][k],c=[389,125][k],d=[1165,373][k],v0=[-1,1][k],M,ms,V,P,B=Mod(1,2),r1,r2,r3,S);
+ need(isprime(A)&&(A%32==1||A%32==31)&&ellap(E,A)==[-13,-7][k],"actual cancellation prime");
+ need(c%A==1&&d%A==1&&c%8==5&&d%8==5&&gcd(c*d,6*N*A)==1,"actual smoothing parameters");
+ [M,ms]=msfromell(E,-1);need(2*mseval(M,ms,[oo,a/A])==v0,"primitive odd cusp");
+ [M,ms]=msfromell(E,1);
+ V=vector(32,i,2*mseval(M,ms,[oo,lift(Mod(5,128)^(i-1))/128]));
+ need(vecprod(vector(#V,i,denominator(V[i])==1)),"integral actual sign sums");
+ S=lift(Mod(sum(i=1,32,V[i]*x^(i-1)),x^16+1));
+ need(valuation(B*subst(S,x,1+y),y)==[6,2][k],"raw source order");
+ r1=gindex(c,128);r2=gindex(d,128);r3=gindex(A,128);
+ need(r1%2&&r2%2,"actual smoothing order");
+ P=B*(1+x^r1)*(1+x^r2)*(1+x^r3+x^(2*r3));
+ need(valuation(subst(lift(Mod(lift(B*S*P),x^16+1))*B,x,1+y),y)==[8,4][k],"actual finite source order");
+ print("PASS optional sign-cancellation source N=",N," A=",A," coordinate=",v0," source order=",[8,4][k]);
+};
 main()={
 my(E,N,p,D,F,V,g,Bx,B,C,C0,s,X,Y,f,xy,dx,L,K,G,H,S,W,A,R,old,new,mons,allmons,mat,ind,dim,u,T,E4,targets,J,Jall=List(),M2,M3,Bk,rr,coef);
 for(k=1,2,
@@ -38,6 +58,7 @@ for(k=1,2,
  need(valuation(S,x)>Bx&&valuation(sum(i=1,g,s[i]*G[i]),x)==3,"pole-degree identity certificate");
  print("PASS actual x map N=",N," genus=",g," degree=",D," precision=",Bx," ratio nullity=",matsize(K)[2]);
  write(Str("target_",N,"_ratio.gpdata"),[p,g, G,H,lift(Mod(C,p))]);
+ checksource(E,N,k);
  if(k==2,next);
  \\ The 431 bridge gives a complete canonical presentation and both j maps.
  W=mfatkininit(F,N);A=Mod(C0*(W[2]/W[3])*C0^-1,p);
