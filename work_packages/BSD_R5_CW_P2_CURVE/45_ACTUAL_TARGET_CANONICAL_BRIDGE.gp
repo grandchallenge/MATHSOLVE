@@ -59,7 +59,7 @@ for(k=1,2,
    T=vector(#old*g,i,(old[(i-1)\g+1]*s[(i-1)%g+1])+O(x^B));
    M2=qmatrix(T,Bk);M3=qmatrix(vector(#ind,i,new[ind[i]]),Bk);
    rr=matindexrank(M3)[1];need(#rr==dim,"relation basis rank");
-   coef=M3[rr,]^-1*M2[rr,];need(M3*coef==M2,"all exact canonical relations");
+   coef=matrix(dim,dim,i,j,M3[rr[i],j])^-1*matrix(dim,#T,i,j,M2[rr[i],j]);need(M3*coef==M2,"all exact canonical relations");
    write(Str("431_canonical_relations_degree",r,".gpdata"),
       [p,vector(#ind,i,allmons[ind[i]]),vector(#T,i,concat(mons[(i-1)\g+1],[(i-1)%g+1])),lift(coef)]);
    print("PASS canonical reduction table degree ",r," products ",#T," rank ",dim)
