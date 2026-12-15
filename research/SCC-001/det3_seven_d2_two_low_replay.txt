@@ -1,0 +1,32 @@
+profiles 296 label_profiles 192 orbitlabels 72 source 144 forced 110592 banks 11736 quarticpass 11736 systempass 11736 radpass 0
+radical 2 count 10440
+radical 4 count 1296
+assignments 0 individual_radpass 0 signaturepass 0 signaturebanks 0
+profiles 296 label_profiles 192 orbitlabels 72 source 144 forced 36864 banks 3960 quarticpass 3960 systempass 3960 radpass 0
+radical 2 count 3528
+radical 4 count 432
+assignments 0 individual_radpass 0 signaturepass 0 signaturebanks 0
+profiles 296 label_profiles 192 orbitlabels 72 source 144 forced 36864 banks 3960 quarticpass 3960 systempass 3960 radpass 0
+radical 2 count 3528
+radical 4 count 432
+assignments 0 individual_radpass 0 signaturepass 0 signaturebanks 0
+profiles 296 label_profiles 320 orbitlabels 34 source 50 forced 8720 banks 1438 quarticpass 1438 systempass 1438 radpass 736
+radical 0 count 736
+radical 1 count 644
+radical 2 count 24
+radical 4 count 34
+freedim 7 count 224
+freedim 9 count 224
+freedim 10 count 96
+freedim 12 count 192
+assignments 1028096 individual_radpass 96768 signaturepass 0 signaturebanks 0
+profiles 296 label_profiles 320 orbitlabels 34 source 50 forced 8720 banks 1438 quarticpass 1438 systempass 1438 radpass 736
+radical 0 count 736
+radical 1 count 644
+radical 2 count 24
+radical 4 count 34
+freedim 7 count 224
+freedim 9 count 224
+freedim 10 count 96
+freedim 12 count 192
+assignments 1028096 individual_radpass 96768 signaturepass 0 signaturebanks 0
