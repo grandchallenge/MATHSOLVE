@@ -20,7 +20,7 @@ int join(int a,int b){
 int rk(int a){return __builtin_ctz(__builtin_popcount(a));}
 int bit(int a,int u){return __builtin_parity(u&(a>>1))^(a&1);}
 int main(int argc,char**argv){
- int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k; string mode=argc>2?argv[argc-1]:""; bool massonly=mode=="overlap-mass", satonly=mode=="overlap-saturated", momentonly=mode=="overlap-moment"; bool envelopes=mode=="overlap-envelopes"; bool overlap=mode=="overlap"||envelopes||massonly||satonly||momentonly; require(!overlap||k==1,"overlap mode k=1"); bool edgeonly=overlap||(argc>2&&string(argv[argc-1])=="edgeonly"); bool partition=k==1&&argc>2; require(k==1||argc<=2||edgeonly,"partition mode requires k=1");
+ int k=argc>1?atoi(argv[1]):1; require(k==1||k==2,"k in {1,2}"); int cap=16>>k; string mode=argc>2?argv[argc-1]:""; bool massonly=mode=="overlap-mass", satonly=mode=="overlap-saturated", momentonly=mode=="overlap-moment"; bool k2env=mode=="k2-envelopes"; require(!k2env||k==2,"k2-envelopes requires k=2"); bool envelopes=mode=="overlap-envelopes"; bool overlap=mode=="overlap"||envelopes||massonly||satonly||momentonly; require(!overlap||k==1,"overlap mode k=1"); bool edgeonly=k2env||overlap||(argc>2&&string(argv[argc-1])=="edgeonly"); bool partition=k==1&&argc>2; require(k==1||argc<=2||edgeonly,"partition mode requires k=1");
  vector<int>S;
  for(int a=1;a<256;a+=2)if(join(a,a)==a)S.push_back(a);
  require(S.size()==16,"all subspaces");
@@ -253,8 +253,9 @@ int main(int argc,char**argv){
        if(zero)zero_first++;
        if(nonzero)nonzero_first++;
       }
-      if(envelopes){
+      if(envelopes||k2env){
        cout<<"ENV "<<n<<" "<<m<<" "<<b<<" "<<w;
+       if(k2env)cout<<" "<<l;
        for(int v:a)cout<<" "<<v;
        for(int v:p)cout<<" "<<v;
        for(int v:I)cout<<" "<<v;
