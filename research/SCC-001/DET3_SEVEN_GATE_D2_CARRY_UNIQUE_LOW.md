@@ -31,7 +31,7 @@ $$
 The next bit is exactly
 
 $$
-\operatorname{bit}_1(Z/4)=
+\mathrm{bit}_1(Z/4)=
 \binom c2+c\sum_l b_l+\sum_{l<m}b_lb_m+\sum_i p_i+\sum_j s_jq_j+\sum_k t_k .
 $$
 
