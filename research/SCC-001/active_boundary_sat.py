@@ -82,3 +82,58 @@ def solve_active(c,response_cap=12,separator_cap=12,bank=None):
                 candidate_rank_tests=rank_tests,candidate_cut_tests=cut_tests,
                 base_plan=base,trial_plan=trial,chronological_trial=chron)
     return z,x,stats,report
+
+
+def span_candidates(c,bank):
+    """Global and component-local separated samples; no subset search."""
+    L,_,groups,_,raw=find_private_groups(c,bank)
+    Q={j:tuple(reduce_coset(a,L) for a in raw[j]) for j in bank}
+    proposals=[];tests=0
+    def sample(ids,div):
+        nonlocal tests
+        k=len(ids)//div
+        if not k:return ()
+        A=basis(v for j in ids[:k] for v in Q[j])
+        B=basis(v for j in ids[-k:] for v in Q[j])
+        tests+=1
+        return intersection(A,B)
+    def add(S):
+        if S and not any(len(S)==len(T)==len(basis(S+T)) for T in proposals):
+            proposals.append(S)
+    for div in (2,3):
+        add(sample(bank,div))
+        # Existing quotient components occupy disjoint coordinate spans.
+        # Jointly propose the sampled directions in all of them.
+        if len(groups)>1:
+            add(basis(v for G in groups for v in sample(G,div)))
+    return proposals,tests
+
+
+def solve_span_active(c,response_cap=12,separator_cap=12,bank=None):
+    """Costed portfolio: baseline, repeated pair, joint sampled span.
+
+    Every candidate is scored without constructing its exponential tables.
+    The retained tree is the exact scored tree. Original solve_active remains
+    unchanged as a comparator.
+    """
+    bank=tuple(sorted(choose_conditional_bank(c) if bank is None else bank))
+    v,m,pairs=candidate(c,bank)
+    spans,span_tests=span_candidates(c,bank)
+    proposals=list(dict.fromkeys([()]+([(v,)] if v else [])+spans))
+    feasible=lambda p:p["response"]<=response_cap and p["width"]<=separator_cap
+    chosen=None;rank_tests=cut_tests=0;reports=[]
+    for P in proposals:
+        for chron in (False,True):
+            report,tree=plan(c,bank,P,chronological=chron,return_tree=True)
+            rank_tests+=report["rank_tests"];cut_tests+=report["cut_tests"]
+            reports.append(dict(promoted_rank=len(P),**report))
+            if feasible(report):
+                key=(report["score"],len(P))
+                if chosen is None or key<chosen[0]:chosen=(key,P,report,tree)
+    if chosen is None:raise OverflowError("no feasible sampled boundary plan")
+    _,P,selected,tree=chosen
+    z,x,stats=solve_hybrid(c,response_cap,separator_cap,bank,promoted=P,tree=tree)
+    return z,x,stats,dict(promoted_rank=len(P),pair_tests=pairs,
+        span_tests=span_tests,proposal_ranks=[len(v) for v in proposals],
+        candidate_rank_tests=rank_tests,candidate_cut_tests=cut_tests,
+        plans=reports,selected=selected)
