@@ -61,10 +61,17 @@ def inverse(a):
     assert all(v>=0 and v%len(a)==0 for v in a)
     return [v//len(a) for v in a]
 
-def find_private_groups(c):
-    """Group raw-only gates by connected quotient-coordinate support."""
+def find_private_groups(c,bank=None):
+    """Group a gate-independent bank by connected raw quotient support."""
     n=c.n;low=(1<<n)-1;t=len(c.gates)
-    bank=[j for j,(a,b) in enumerate(c.gates) if (a|b)>>(n+1)==0]
+    if bank is None:
+        bank=[j for j,(a,b) in enumerate(c.gates) if (a|b)>>(n+1)==0]
+    else:
+        bank=sorted(bank)
+        if len(set(bank))!=len(bank) or any(not 0<=j<t for j in bank):raise ValueError("invalid bank")
+    bankmask=sum(1<<j for j in bank)
+    if any(((c.gates[j][0]|c.gates[j][1])>>(n+1))&bankmask for j in bank):
+        raise ValueError("bank contains internal gate dependency")
     bs=set(bank);other=[j for j in range(t) if j not in bs]
     rows=[a for j in other for a in c.gates[j]]+[c.out]
     L=basis((a>>1)&low for a in rows)
@@ -94,10 +101,25 @@ def find_private_groups(c):
         groups.setdefault(key,[]).append(j)
     return L,other,list(groups.values()),rows,raw
 
-def build(c,response_cap=12):
+def choose_conditional_bank(c):
+    """Reverse greedy independent bank of gates with raw slopes.
+    No expensive search; not a maximum-rank or minimum-cost guarantee.
+    """
+    blocked=0;bank=[];low=(1<<c.n)-1
+    for j in reversed(range(len(c.gates))):
+        a,b=c.gates[j]
+        if blocked>>j&1 or not ((a|b)>>1)&low:continue
+        bank.append(j)
+        blocked|=(a|b)>>(c.n+1)
+    return sorted(bank)
+
+def build(c,response_cap=12,bank=None):
     n=c.n;low=(1<<n)-1
-    L,other,groups,rows,raw=find_private_groups(c)
-    F=[];records=[];nextbit=len(L);total_calls=0
+    L,other,groups,rows,raw=find_private_groups(c,bank)
+    F=[];records=[];nextbit=len(L)+len(other);total_calls=0
+    gp={j:1<<(len(L)+i) for i,j in enumerate(other)}
+    def retained_form(mask):
+        return sum(v for j,v in gp.items() if mask>>j&1)
     for G in groups:
         P=basis(a for j in G for a in raw[j]);B=intersection(P,L)
         V=list(B);R=basis(V)
@@ -106,31 +128,37 @@ def build(c,response_cap=12):
         V=tuple(V);d=len(B);r=len(V)
         mask=sum(1<<j for j in G)
         U=basis((a>>(n+1))&mask for a in rows);b=len(U)
-        if d+b>response_cap:raise OverflowError("quadratic response cap")
+        C=basis(a>>(n+1) for j in G for a in c.gates[j])
+        h=len(C);boundary=d+h
+        if boundary+b>response_cap:raise OverflowError("quadratic response cap")
+        def local_form(raw_coord,gate_mask,const):
+            # raw boundary, incoming gate forms, private raw coordinates.
+            v=(raw_coord&((1<<d)-1))|((raw_coord>>d)<<(d+h))
+            v|=solve_image(C,gate_mask)<<d
+            return (v<<1)|const
         gatepoly={}
         for j in G:
             a,v=c.gates[j]
             aa,bb=coordinates(V,raw[j])
-            gatepoly[j]=product(affine((aa<<1)|(a&1)),affine((bb<<1)|(v&1)))
+            gatepoly[j]=product(affine(local_form(aa,a>>(n+1),a&1)),affine(local_form(bb,v>>(n+1),v&1)))
         polys=[]
         for u in U:
             p=set()
             for j in G:
                 if u>>j&1:p^=gatepoly[j]
             polys.append(p)
-        forms=coordinates(L,B)+tuple(1<<(nextbit+i) for i in range(b))
-        weights=[0]*(1<<(d+b))
-        for y in range(1<<d):
-            a=inverse(walsh(polys,r,(1<<d)-1,y));total_calls+=1<<b
+        forms=coordinates(L,B)+tuple(retained_form(v) for v in C)+tuple(1<<(nextbit+i) for i in range(b))
+        weights=[0]*(1<<(boundary+b))
+        for y in range(1<<boundary):
+            a=inverse(walsh(polys,r+h,(1<<boundary)-1,y));total_calls+=1<<b
             assert sum(a)==1<<(r-d)
-            for z,count in enumerate(a):weights[y|(z<<d)]=count
+            for z,count in enumerate(a):weights[y|(z<<boundary)]=count
         F.append((forms,tuple(weights),2))
-        records.append((G,V,d,U,tuple(polys),nextbit,forms))
+        records.append((G,V,d,U,tuple(polys),nextbit,forms,C))
         nextbit+=b
-    gp={j:1<<(nextbit+i) for i,j in enumerate(other)}
     def read(a):
         z=solve_image(L,(a>>1)&low);g=a>>(n+1)
-        for G,V,d,U,polys,start,forms in records:
+        for G,V,d,U,polys,start,forms,C in records:
             mask=sum(1<<j for j in G)
             z^=solve_image(U,g&mask)<<start
         for j,v in gp.items():
@@ -139,33 +167,41 @@ def build(c,response_cap=12):
     for j in other:
         a,b=c.gates[j];F.append(((read(a),read(b),gp[j]),(a&1,b&1,0),0))
     F.append(((read(c.out),),(c.out&1,),1))
-    D=nextbit+len(other)
+    D=nextbit
     free=n-len(L)-sum(len(V)-d for _,V,d,*_ in records)
     assert free>=0
     return F,D,L,records,free,total_calls
 
-def solve_hybrid(c,response_cap=12,separator_cap=12):
-    F,D,L,records,free,calls=build(c,response_cap)
+def solve_hybrid(c,response_cap=12,separator_cap=12,bank=None):
+    F,D,L,records,free,calls=build(c,response_cap,bank)
     tr,work=greedy_tree(F)
     count,z,stats=contract_factors(F,D,tr,cap=separator_cap,leaf_cap=max(3,response_cap))
     stats.update(rank_tests=work,gauss_calls=calls,groups=len(records),
                  reduced_factors=len(F),private_rank=sum(len(V)-d for _,V,d,*_ in records),
-                 max_response=max((d+len(U) for _,V,d,U,*_ in records),default=0))
+                 max_response=max((d+len(U)+len(C) for _,V,d,U,_,_,_,C in records),default=0),
+                 max_incoming=max((len(rec[-1]) for rec in records),default=0),
+                 eliminated_gates=sum(len(rec[0]) for rec in records))
     if not count:return 0,None,stats
     forms=list(L);values=z&((1<<len(L))-1)
-    for G,V,d,U,polys,start,fs in records:
-        y=restrict(z,fs)&((1<<d)-1)
+    for G,V,d,U,polys,start,fs,C in records:
+        h=len(C);boundary=d+h
+        y=restrict(z,fs)&((1<<boundary)-1)
         target=(z>>start)&((1<<len(U))-1)
-        mask=(1<<d)-1;v=y
-        for i in range(d,len(V)):
+        mask=(1<<boundary)-1;v=y
+        for i in range(boundary,len(V)+h):
             mask|=1<<i
-            a=inverse(walsh(polys,len(V),mask,v));calls+=1<<len(U)
+            a=inverse(walsh(polys,len(V)+h,mask,v));calls+=1<<len(U)
             if not a[target]:v|=1<<i
-        assert inverse(walsh(polys,len(V),mask,v))[target]==1
+        assert inverse(walsh(polys,len(V)+h,mask,v))[target]==1
         calls+=1<<len(U)
-        values|=v<<len(forms);forms.extend(V)
+        raw_value=(v&((1<<d)-1))|((v>>boundary)<<d)
+        values|=raw_value<<len(forms);forms.extend(V)
     cols=tuple(sum(((f>>i)&1)<<j for j,f in enumerate(forms)) for i in range(c.n))
     x=solve_image(cols,values)
     assert c.evaluate(x)==1
     stats["gauss_calls"]=calls
     return count<<free,x,stats
+
+def solve_conditional(c,response_cap=12,separator_cap=12):
+    """Use local upstream-conditioned responses, not global branch enumeration."""
+    return solve_hybrid(c,response_cap,separator_cap,bank=choose_conditional_bank(c))
