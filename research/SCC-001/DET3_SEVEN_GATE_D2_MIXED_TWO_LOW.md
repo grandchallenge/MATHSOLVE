@@ -59,7 +59,11 @@ From research/SCC-001:
     g++ -O3 -std=c++17 det3_six_cell_orbits.cpp -o /tmp/det3_six_cell_orbits
     PYTHONDONTWRITEBYTECODE=1 python3 det3_seven_d2_mixed_targets.py /tmp/det3_six_cell_orbits > /tmp/det3_mixed_targets.txt
     g++ -O3 -std=c++17 det3_seven_d2_two_low_replay.cpp -o /tmp/det3_two_low
-    for i in 0 1 2 3 4; do /tmp/det3_two_low "$i" < /tmp/det3_mixed_targets.txt; done
+    /tmp/det3_two_low 0 < /tmp/det3_mixed_targets.txt
+    /tmp/det3_two_low 1 < /tmp/det3_mixed_targets.txt
+    /tmp/det3_two_low 2 < /tmp/det3_mixed_targets.txt
+    /tmp/det3_two_low 3 < /tmp/det3_mixed_targets.txt
+    /tmp/det3_two_low 4 < /tmp/det3_mixed_targets.txt
 
 Compare the last output with det3_seven_d2_two_low_replay.txt. The included predecessor main is renamed and never called; the compiler may warn about its implicit return. The final executed C++ SHA256 is f42a1520929a62113b6b94411056d7147a39102efe6b64c348d157baf1a5394c; target generator 7646242b36157e99c5d005ec6b2b3caee654a0450035467915f213b3bd8e5d1c; target input 6951e3f04070b1a90176bb3a942ca6ef5ee7f7e6583d850c6e183f2f023280a0; final concatenated replay f4febc0429ee4e936d0a902d8f9b8bb3406fed17ce00e7b547920b6d13125c95. Complete corrected executable captures e61d2fe69ab245f1a6a3ba6990dd2747 (0..2), 85252e52a71845fa9e05c38aee581027 (3..4). Target generation e582f9b3b29f4854925df64771561004. Predecessor source bytes reconciled at 5c533bdbac684fdb88e167b4595215e4. Both runs completed normally. Only the corrected evidence supports the full exclusion.
 
