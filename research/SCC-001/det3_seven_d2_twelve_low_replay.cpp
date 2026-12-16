@@ -212,9 +212,9 @@ void force_pairs(int i,const vector<vector<int>>&L,B14 S,const B14&V,const B14&K
 void check2(){
     int k[4]={};for(int t=0;t<4;t++)for(int i=0;i<14;i++)k[t]|=par(P[ids[i/2]][i%2]&t)<<i;
     B14 K;K.add(k[1]);K.add(k[2]);if(K.d!=2)return;prf++;
-    // Every possible rank-two line profile with twelve potential exponent-two labels, up to GL2 and minimality.
-    const array<array<int,7>,6> reps={{{1,1,1,1,1,2,2},{1,1,1,1,1,2,3},{0,1,1,1,2,2,0},{0,1,1,1,2,2,1},{0,1,1,1,2,2,2},{0,1,1,1,2,2,3}}};
-    int rep=-1;for(int i=0;i<6;i++)if(ids==reps[i])rep=i;
+    // Five-plus-one nonterminal line distribution, up to GL2 and minimality.
+    const array<array<int,7>,2> reps={{{1,1,1,1,1,2,2},{1,1,1,1,1,2,3}}};
+    int rep=-1;for(int i=0;i<2;i++)if(ids==reps[i])rep=i;
     if(rep<0||(selection>=0&&rep!=selection))return;
     // A basis change preserving each pair restriction space acts by an ordinary
     // pair permutation for this sorted representative.
@@ -271,12 +271,14 @@ void check2(){
 }
 void rec2(int i,int j){if(i==6){for(int t=0;t<4;t++){ids[6]=t;check2();}return;}for(int t=j;t<4;t++){ids[i]=t;rec2(i+1,t);}}
 int main(int argc,char**argv){
-    if(argc>1)selection=stoi(argv[1]);
+    assert(argc==2);selection=stoi(argv[1]);assert(selection==0||selection==1);
     int n;cin>>n;for(int i=0;i<n;i++){Sig S;for(auto &v:S)cin>>v;targets.insert(S);}assert(!targets.empty());
     init();rec2(0,0);
     cout<<"profiles "<<prf<<" label_profiles "<<labels<<" orbitlabels "<<orbitlabels<<" source "<<source_count<<" forced "<<forced<<" banks "<<bank<<" quarticpass "<<quarticpass<<" systempass "<<systempass<<" radpass "<<radpass<<"\n";
     for(auto [d,n]:rh)cout<<"radical "<<d<<" count "<<n<<"\n";
     for(auto [d,n]:freedim)cout<<"freedim "<<d<<" count "<<n<<"\n";
     cout<<"covers "<<covers<<" coverfail "<<coverfail<<"\n";
+    assert(prf==296&&labels==520&&orbitlabels==20&&bank==528&&quarticpass==528&&systempass==528&&radpass==264);
+    assert(covers==6972&&coverfail==0&&assignments==207360&&individual_radpass==45552&&signaturepass==0&&signaturebanks==0);
     cout<<"assignments "<<assignments<<" individual_radpass "<<individual_radpass<<" signaturepass "<<signaturepass<<" signaturebanks "<<signaturebanks<<"\n";
 }
