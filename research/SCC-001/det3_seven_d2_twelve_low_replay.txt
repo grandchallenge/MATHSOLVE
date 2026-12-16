@@ -1,0 +1,20 @@
+REP 0
+profiles 296 label_profiles 520 orbitlabels 20 source 30 forced 30 banks 528 quarticpass 528 systempass 528 radpass 264
+radical 0 count 264
+radical 1 count 240
+radical 2 count 12
+radical 4 count 12
+freedim 6 count 168
+freedim 11 count 96
+covers 6972 coverfail 0
+assignments 207360 individual_radpass 45552 signaturepass 0 signaturebanks 0
+REP 1
+profiles 296 label_profiles 520 orbitlabels 20 source 30 forced 30 banks 528 quarticpass 528 systempass 528 radpass 264
+radical 0 count 264
+radical 1 count 240
+radical 2 count 12
+radical 4 count 12
+freedim 6 count 168
+freedim 11 count 96
+covers 6972 coverfail 0
+assignments 207360 individual_radpass 45552 signaturepass 0 signaturebanks 0
