@@ -18,24 +18,31 @@ def pairs(line):
     assert len(tokens) % 2 == 0
     return {k: int(v) for k, v in zip(tokens[::2], tokens[1::2])}
 
-def domain(path):
+def domain(path, profile):
     rows = {}
+    summary = request = False
     for line in path.read_text().splitlines():
         if line.startswith("ORBIT "):
             _, i, j, *xs = line.split()
             assert j == "J" and len(xs) == 8 and int(i) not in rows
             rows[int(i)] = tuple(map(int, xs))
+        elif line.startswith("request_profile "):
+            assert not request and pairs(line)=={"request_profile":profile,"request_begin":-1,"request_end":-1}
+            request = True
         elif line.startswith("profiles "):
+            assert not summary
+            summary = True
             d = pairs(line)
             assert d["profiles"] == 296 and d["label_profiles"] == 264
             assert d["orbitlabels"] == 45
+    assert summary and request
     assert sorted(rows) == list(range(45)) and len(set(rows.values())) == 45
     for xs in rows.values():
         assert xs[0] == 0 and tuple(sorted(xs)) == xs and len(set(xs)) == 8
         assert all(a ^ b in xs for a in xs for b in xs)
     return rows
 
-def result(path):
+def result(path, profile, orbit):
     d = {}
     rad, free = {}, {}
     for line in path.read_text().splitlines():
@@ -49,7 +56,8 @@ def result(path):
             row = pairs(line)
             assert not set(d) & set(row)
             d.update(row)
-    assert set(d) == set(FIELDS) | {"profiles", "label_profiles", "orbitlabels"}
+    assert set(d) == set(FIELDS) | {"profiles", "label_profiles", "orbitlabels", "request_profile", "request_begin", "request_end"}
+    assert (d.pop("request_profile"),d.pop("request_begin"),d.pop("request_end")) == (profile,orbit,orbit+1)
     assert (d["profiles"], d["label_profiles"], d["orbitlabels"], d["processed"]) == (296,264,45,1)
     assert all(v >= 0 for v in d.values())
     assert d["banks"] >= d["quarticpass"] >= d["systempass"] >= d["radpass"] >= d["signaturebanks"]
@@ -70,13 +78,13 @@ def main():
     expected = {f"{p}-{i}.txt" for p,i in keys}
     observed = {f.name for f in (root/"shards").glob("*.txt")}
     assert observed == expected, (sorted(expected-observed), sorted(observed-expected))
-    ds = {p:domain(root/f"domain{p}.txt") for p in range(2,6)}
+    ds = {p:domain(root/f"domain{p}.txt",p) for p in range(2,6)}
     assert all(ds[p] == ds[2] for p in range(2,6))
     rows = ["profile\torbit\tJ\t" + "\t".join(FIELDS) + "\tsha256"]
     totals = {p:Counter() for p in ds}
     for p,i in sorted(keys):
         f = root/"shards"/f"{p}-{i}.txt"
-        d = result(f)
+        d = result(f,p,i)
         for k in FIELDS:
             if k == "max_projected_dim":
                 totals[p][k] = max(totals[p][k], d[k])

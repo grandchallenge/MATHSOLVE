@@ -296,6 +296,7 @@ int main(int argc,char**argv){
     assert(argc==3||argc==4);selection=stoi(argv[1]);assert(selection>=0&&selection<6);listonly=string(argv[2])=="list";if(!listonly){assert(argc==4);shard=stoi(argv[2]);stopshard=stoi(argv[3]);assert(shard>=0&&stopshard>shard);}
     int n;cin>>n;for(int i=0;i<n;i++){Sig S;for(auto &v:S)cin>>v;targets.insert(S);}assert(!targets.empty());
     init();rec2(0,0);
+    cout<<"request_profile "<<selection<<" request_begin "<<shard<<" request_end "<<stopshard<<"\n";
     cout<<"profiles "<<prf<<" label_profiles "<<labels<<" orbitlabels "<<orbitlabels<<" source "<<source_count<<" forced "<<forced<<" banks "<<bank<<" quarticpass "<<quarticpass<<" systempass "<<systempass<<" radpass "<<radpass<<"\n";
     for(auto [d,n]:rh)cout<<"radical "<<d<<" count "<<n<<"\n";
     for(auto [d,n]:freedim)cout<<"freedim "<<d<<" count "<<n<<"\n";
