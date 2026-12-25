@@ -13,6 +13,8 @@ from .eliashberg_operator import (
     largest_eigenvalue_enclosure,
     solve_t_star_and_sensitivity,
 )
+from .engineering_envelope import build_envelope, compute_pareto_frontier
+from .joint_interventions_map import run_all_intervention_maps
 from .multiband_quantum_geometry import (
     compute_band_quantum_geometry,
     la3ni2o7_bilayer_hamiltonian,
@@ -44,7 +46,7 @@ def build_snapshot(csv_path: Path) -> dict:
             }
         )
 
-    # Extract top 3 real high-hull metastable superconductor outliers from 3DSC_MP for diagnostic provenance
+    # Extract top 5 real high-hull metastable superconductor outliers from 3DSC_MP for diagnostic provenance
     recs = load_3dsc_mp(csv_path)
     outliers = sorted(
         [r for r in recs if r.tc_k >= 20.0 and r.e_above_hull_mev > 50.0],
@@ -52,8 +54,14 @@ def build_snapshot(csv_path: Path) -> dict:
         reverse=True,
     )[:5]
 
+    env = build_envelope(recs, min_tc_k=4.0)
+    pareto = compute_pareto_frontier(env, max_hull_mev=75.0)
+    interventions = run_all_intervention_maps()
+    prereg_path = csv_path.parent.parent / "mathforge" / "preregistrations.json"
+    prereg = json.loads(prereg_path.read_text(encoding="utf-8")) if prereg_path.is_file() else {"dossiers": []}
+
     return {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dataset_provenance": {
             "name": "3DSC_MP (SuperCon x Materials Project)",
@@ -61,11 +69,23 @@ def build_snapshot(csv_path: Path) -> dict:
             "url": "https://github.com/aimat-lab/3DSC",
             "total_records": len(recs),
         },
-        "lean4_theorems_verified": 10,
+        "lean4_theorems_verified": 15,
         "wp1_3dsc_heldout": [asdict(s) for s in splits],
         "wp2_multiband_geometry": [asdict(r) for r in (lieb, mgb2, ni)],
         "wp2_la3ni2o7_joint_intervention": asdict(ni_joint),
         "wp2_eliashberg_sensitivity": eliashberg_rows,
+        "phase3_pareto_frontier": [asdict(p) for p in pareto],
+        "phase3_joint_interventions": [asdict(i) for i in interventions],
+        "phase4_preregistrations": [
+            {
+                "id": d["id"],
+                "title": d["title"],
+                "target_system": d["target_system"],
+                "predicted_signature": d["predicted_signature"],
+                "falsification_criterion": d["falsification_criterion"],
+            }
+            for d in prereg.get("dossiers", [])
+        ],
         "diagnostic_metastable_outliers": [asdict(o) for o in outliers],
     }
 
