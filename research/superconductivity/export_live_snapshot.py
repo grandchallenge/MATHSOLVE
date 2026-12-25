@@ -7,6 +7,10 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .ambient_candidate_pipeline import (
+    audited_3dsc_pareto_frontier,
+    run_ambient_candidate_pipeline,
+)
 from .eliashberg_operator import (
     H3S_SPECTRUM,
     MGB2_SPECTRUM,
@@ -56,12 +60,14 @@ def build_snapshot(csv_path: Path) -> dict:
 
     env = build_envelope(recs, min_tc_k=4.0)
     pareto = compute_pareto_frontier(env, max_hull_mev=75.0)
+    audit = audited_3dsc_pareto_frontier(csv_path, max_band_gap_ev=1.0, max_hull_mev=75.0)
+    shortlist = run_ambient_candidate_pipeline(max_hull_mev=75.0, min_target_tstar_k=20.0)
     interventions = run_all_intervention_maps()
     prereg_path = csv_path.parent.parent / "mathforge" / "preregistrations.json"
     prereg = json.loads(prereg_path.read_text(encoding="utf-8")) if prereg_path.is_file() else {"dossiers": []}
 
     return {
-        "schema_version": "1.1.0",
+        "schema_version": "1.2.0",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dataset_provenance": {
             "name": "3DSC_MP (SuperCon x Materials Project)",
@@ -69,12 +75,15 @@ def build_snapshot(csv_path: Path) -> dict:
             "url": "https://github.com/aimat-lab/3DSC",
             "total_records": len(recs),
         },
-        "lean4_theorems_verified": 15,
+        "lean4_theorems_verified": 20,
         "wp1_3dsc_heldout": [asdict(s) for s in splits],
         "wp2_multiband_geometry": [asdict(r) for r in (lieb, mgb2, ni)],
         "wp2_la3ni2o7_joint_intervention": asdict(ni_joint),
         "wp2_eliashberg_sensitivity": eliashberg_rows,
         "phase3_pareto_frontier": [asdict(p) for p in pareto],
+        "phase5_quarantined_anomalies": [list(x) for x in audit.quarantined_examples],
+        "phase5_clean_pareto": [asdict(p) for p in audit.clean_frontier],
+        "phase5_ambient_shortlist": [asdict(c) for c in shortlist],
         "phase3_joint_interventions": [asdict(i) for i in interventions],
         "phase4_preregistrations": [
             {
