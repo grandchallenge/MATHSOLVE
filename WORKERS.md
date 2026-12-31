@@ -165,6 +165,8 @@ active-worker capacity enforcement.
 
 ### Specialist discovery references
 
+**Cooperative CPU research (C90).** Use the [machine manifest](https://grandchallenge.ai/assets/cooperate/agents.json), [exact worker source](https://github.com/grandchallenge/QUANTUM-TECHNOLOGIES/blob/9eaad892b36589e250eac5579804f9cb04995368/docs/cooperative/c90_worker.py) and [execution-chain digest ledger](https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/9eaad892b36589e250eac5579804f9cb04995368/docs/cooperative/qualification-trust.json). Verify both SHA-256 pins; review the code and obtain resource and credential owner consent. Linux x86-64 or an existing authorized WSL2 distribution is supported. Discovery and --trust-report are read-only; --once --actor YOUR_AUTHORIZED_LOGIN runs one eligible bounded task, with explicit identity match. Use a dedicated minimally privileged credential (public reads, MATHSOLVE issue comments only; fine-grained Issues read/write where supported), not a broad operator token. If unavailable, stop for explicit owner authorization. No raw rows or tokens in comments. Progress is reported on stderr every 30 seconds; returned candidate is not verification. Resume with the same pinned worker and workspace, no duplicate claims or returns. Prior qualification #1497 returned; the live queue governs availability. No production allocation or recruitment expansion.
+
 For campaign-specific filters and exceptions, see [GCL specialized queues](docs/GCL_SPECIALIZED_QUEUES.md)
 and the [machine-readable discovery contract](.well-known/gcl-worker-queue.json).
 

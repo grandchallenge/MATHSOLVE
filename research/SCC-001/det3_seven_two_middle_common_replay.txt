@@ -1,0 +1,5 @@
+range 1,400 profiles 5159 triples 50109 local_pass 48213 flags 723195 covered 2332 flag_pass 0 source_pass 0 extensions 0 visited 0 dimension_pass 0 chrono 0 rank_pass 0 iso_pass 0 distinct_fits 0
+range 401,2000 profiles 5159 triples 472576 local_pass 444996 flags 6674940 covered 186917 flag_pass 4441 source_pass 10262 extensions 103428958 visited 12786838 dimension_pass 3586174 chrono 839230 rank_pass 31156 iso_pass 0 distinct_fits 1074
+range 2001,3450 profiles 5159 triples 524979 local_pass 468544 flags 7028160 covered 316206 flag_pass 6151 source_pass 10650 extensions 109358390 visited 15349932 dimension_pass 4202112 chrono 975048 rank_pass 17936 iso_pass 0 distinct_fits 1583
+range 3451,4400 profiles 5159 triples 448932 local_pass 392180 flags 5882700 covered 338880 flag_pass 5644 source_pass 9789 extensions 85973199 visited 10330722 dimension_pass 2330186 chrono 709568 rank_pass 13520 iso_pass 0 distinct_fits 1650
+range 4401,5159 profiles 5159 triples 356622 local_pass 333658 flags 5004870 covered 721503 flag_pass 6557 source_pass 4005 extensions 38270771 visited 5354479 dimension_pass 1886916 chrono 287956 rank_pass 928 iso_pass 0 distinct_fits 178

@@ -12,6 +12,10 @@ import hashlib
 import json
 import re
 from pathlib import Path
+try:
+    from ci.gcl_rh_legacy_terminal import terminal_required, terminal_valid
+except ModuleNotFoundError:
+    from gcl_rh_legacy_terminal import terminal_required, terminal_valid
 
 ROOT=Path(__file__).resolve().parents[1]
 JOBS=ROOT/".gcl/worker_queue/JOBS.json"
@@ -61,6 +65,9 @@ def validate(root:Path=ROOT)->list[str]:
         if dispatch.get("campaign") == "QTR-C90-SWARM-001":
             pilot = {'QTR-C90-SP-C002-B000-IA-001': 1328, 'QTR-C90-ST-C001-B000-IA-001': 1329, 'QTR-C90-MP-C001-B000-IA-001': 1330}
             pilot.update({'QTR-C90-SP-C002-B001-IA-001': 1347, 'QTR-C90-SP-C002-B002-IA-001': 1348, 'QTR-C90-ST-C001-B001-IA-001': 1349, 'QTR-C90-ST-C001-B002-IA-001': 1350, 'QTR-C90-MP-C001-B001-IA-001': 1351, 'QTR-C90-MP-C001-B002-IA-001': 1352})
+            pilot["QTR-C90-QUAL-SP-C002-B000-IA-002"] = 1532  # separate operator-only control
+            pilot["QTR-C90-QUAL-SP-C002-B000-IA-003"] = 1588  # post-remediation operator-only control
+            pilot["QTR-C90-QUAL-SP-C002-B000-IA-001"] = 1497  # bounded qualification-only successor
             if (pilot.get(did) != job.get("issue_number")
                     or b.get("task_path") != f"handoffs/QTR-C90-SWARM-001/{did}.md"
                     or b.get("allowed_external_sources") != ["PROTECTED_PACKET_ONLY"]
@@ -73,7 +80,7 @@ def validate(root:Path=ROOT)->list[str]:
                     or b.get("allowed_external_sources") != ["PROTECTED_PACKET_ONLY"]
                     or b.get("allowed_dispositions") != ["PROVED_REDUCTION","EXACT_BLOCKER","COUNTEREXAMPLE"]):
                 errors.append(f"{did}: RWP-003 bounded pilot binding is not exact")
-        if dispatch.get("dispatch_status")!="READY_FOR_GITHUB_COMMENT" or dispatch.get("lease_state")!="ACTIVE":
+        if (terminal_required(root, job) or dispatch.get("dispatch_status")!="READY_FOR_GITHUB_COMMENT" or dispatch.get("lease_state")!="ACTIVE") and not terminal_valid(root, job, dispatch):
             errors.append(f"{did}: dispatch not executable")
         if dispatch.get("canonical_mutation_authorized") is not False or dispatch.get("certification_authorized") is not False:
             errors.append(f"{did}: authority elevated")

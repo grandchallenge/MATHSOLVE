@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "finite geometry and signed residue regression; not circuit enumeration",
+  "stats": {
+    "ordered_complementary_planes": 560,
+    "weight_one_free_splits": 54,
+    "single_pair_offsets": 16,
+    "two_pair_offsets": 96,
+    "group_support_configurations": 83750,
+    "constant_one_covers": 194,
+    "signed_terminal_derivative_checks": 28,
+    "singleton_parity_checks": 8,
+    "zero_radical_hyperplanes": 511
+  }
+}

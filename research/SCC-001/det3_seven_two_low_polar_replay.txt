@@ -1,0 +1,23 @@
+survivor 0,0,1,11,11,12,1, labels 8,48,5,61 flag 2 rank 2
+survivor 0,0,1,11,11,12,1, labels 8,48,6,62 flag 1 rank 2
+survivor 0,0,1,11,11,12,1, labels 16,40,5,61 flag 2 rank 2
+survivor 0,0,1,11,11,12,1, labels 16,40,6,62 flag 1 rank 2
+survivor 0,0,1,11,11,12,3, labels 8,48,5,61 flag 2 rank 2
+polar survivor 0,1,1,11,11,12,0, labels 8,48,3,59 flag 3 source 0 rows 20,32,360,6276,8200, signature 3,2,4,2,2,2,0,0,0,0,0,0,0,
+polar survivor 0,1,1,11,11,12,0, labels 8,48,3,59 flag 3 source 0 rows 28,32,360,6276,8200, signature 3,2,4,2,2,2,0,0,0,0,0,0,0,
+polar survivor 0,1,1,11,11,12,0, labels 8,48,3,59 flag 3 source 0 rows 20,32,360,6284,8200, signature 3,2,4,2,2,2,0,0,0,0,0,0,0,
+profiles 5159 triples 759360 flags 11390400 covered 913881 capacity 250253 hiok 5256 midok 5236 lowok 2329 seen 581400
+srcok 1233 source choices 1501
+extension 4,0 count 135
+extension 5,1 count 127
+extension 6,2 count 793
+extension 7,3 count 446
+source high weight 4 count 40
+source high weight 5 count 1193
+extensions 5788021 exacthi 2414311 exactmid 2414311 exactlow 2405495 chrono 471477 polarok 9464
+isook 0 distinct compared forms 75
+polar high weight 4 count 512
+polar high weight 5 count 8952
+high weight 4 count 118
+high weight 5 count 2211
+PASS: no common-polar two-low bank

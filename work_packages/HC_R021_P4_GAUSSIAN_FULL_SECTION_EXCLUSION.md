@@ -1,0 +1,36 @@
+# HC-R021 L108 — Asymmetric full-section exclusion and exact-character rank22 positive endpoint controls
+
+Status: internal Solve result, not independently certified.
+Parent: 544e9ed9d35727d37a26b1691e109845eef34446. Date: 2026-12-14.
+Scope: actual L104 Gaussian affine control, and ALL regular full sections on L105 asymmetric positive branch. No claim about general weighted monads outside the stated inequalities.
+
+## Evaluate the forced characteristic coefficient
+
+Write J=j1 D1+j2 D2, A=xD, M=mD, with 0<j_i<x and x<=m/2 (allow equality for L104). The symplectic weights give ch2(P)=2ch2(V). By L105's formula its D1 D2 coefficient is
+    beta=10x²+2j1 j2-12mx-2m(j1+j2)+4m².
+Consequently
+    beta+m²=10x²-12mx+3m²+2(m-j1)(m-j2)
+            > 12x²-16mx+5m²
+            = (m-2x)(5m-6x) >= 0.
+Both strict inequalities j_i<x give the strict first comparison, and x<=m/2 gives the last. (This also applies to the equal-line L104 construction.) For the actual rank-five L104 control and the L105 exact-character rank-five control p0=e1,p1=e3, condition G4 of L107 fails for EVERY nonzero combination of the two pure RM directions. Both normal defects are independent on these actual smooth supports. On L105 the six ordinary lifts and cohomological rank20 give exact actual rank22, not rank20. No residual primitive calculation is needed to reject them: the necessary T1/T2 equations have no solutions. On the old L104 non-target ray the assertion is the two mixed normal edges, not the old ray's total rank.
+
+At the exact fixture (m,x,x',y,z)=(880,430,450,288,2), j1+j2=2y+Tz=670, j1 j2=y²+Tyz+z²=110020. Here beta+m²=221040 (before further scale; see replay), strictly positive. The exact scalar endpoint map can realize both trace values ell_i=-beta nu_i/(2m), but T1 requires a_i=2ell_i modulo the cross line, which is incompatible. This is stronger than the L098 rank-five screen: a usable source for both corrections exists, but the two required corrections cannot obey the quadratic-support multiplication simultaneously.
+
+## Full-section saturation for the asymmetric branch
+
+For L105 with A'>A and 2A'<A+2J, all full sections of P M are Gaussian lifts for j=0,1 plus the ample-factor generating subsystem G. Prove this actual statement using the two regular complexes, not an assertion about a generic section.
+
+Let K=ker(b_first:W→C). The graded exterior-square monad representing wedge² V, twisted by M, has all its terms ample by L105. Therefore its H0 is computed by global-section cycles in degree zero modulo the boundaries. A degree-zero term consists of w∈wedge² W M and the scalar endpoint cross term g∈H0(M). The symplectic bivector of W plus an endpoint cross term with nonzero constant coefficient gives a global cycle representing the trace line of wedge² V: this follows from contraction of the inverse symplectic form with b_first giving u_first, and the endpoint differential giving its opposite, with graded wedge signs. Equivalently it is the inverse symplectic pairing on the self-dual monad. Subtract the appropriate multiple of this cycle to make the endpoint cross term zero; the primitive projection of the represented class is unchanged. The remaining degree-zero cycle satisfies i_b w=0, thus is a section of wedge² K M. Hence H0(wedge² K M) surjects onto H0(P M). This uses an actual global cycle, not a lifting assumption on a short exact sequence.
+
+The exact Koszul resolution for the surjective first row b gives a complex for wedge² K M, with terms in degrees -3,-2,-1,0
+    wedge^6 W(M-4C), wedge^5 W(M-3C),
+    wedge^4 W(M-2C), wedge^3 W(M-C).
+It is exact off degree0, where the cohomology is wedge² K M, by splitting the surjective row locally. At degree0 every summand is ample as in L105. At degree-3 the line M-4C=A'-A-2J is antiample. At degree-2, wedge^5 W≅W*; the possible lines are A'-2J, A'-A-J, 2A'-A-2J, -J. They are antiample by 2A'<A+2J and A'>A (which also give A'<2J and A'-A<J). At degree-1 use wedge^4 W≅wedge² W*: the only nonpositive terms are exactly TWO trivial lines, arising from the negative pairs -R2-R0 and -R2-R1. All other lines are ample: M-2C=R2+R0, R2>R0>0. Thus in total degree zero of hypercohomology the only terms are degree0 q0 and degree-1 q1. The latter is H¹(O_X)^2; no incoming or outgoing higher differential can alter it (possible incoming degree-3 q2 vanishes, and all positive internal degrees absent). Therefore the quotient of H0(wedge² K M) by the image of the global sections of the last term has dimension 8. Its primitive image is H0(P M)/G, of dimension AT MOST 8.
+
+On the other hand the actual surface boundary map d rho:H0(P M)→H¹(O_X)^2 kills G. Indeed G has zero scalar cup by ample-factorization; the surface product formula shows a nonzero pair gives a nonzero dual scalar image, so its pair must be zero. The Gaussian sections in L105 span every boundary pair by nondegeneracy of J. Hence the quotient has dimension AT LEAST 8 and the boundary identifies it exactly with H¹(O_X)^2. Thus ALL full sections of P M are sums of the two Gaussian derivative types and G. This argument includes sections not selected from the earlier affine family; arbitrary derivative linear combinations are allowed. Since these sections lift relative to the RM-preserving domain by L105, all six ordinary directions lift for every regular section on this asymmetric branch.
+
+If a full regular section were to annihilate both mixed directions, the trace equation requires the dual scalar image to contain both pure RM directions when beta is nonzero. On the exact-character branch used here beta is indeed nonzero: ch2(P) cross coefficient cannot be zero near the real point used in L105; restrict the rational open branch to beta<0, which holds there and at the displayed fixture (see exact replay). More generally when beta is nonzero, p0,p1 must be independent and their span meet each RM plane, as L107. Then G4 and beta+m²>0 exclude even a single nonzero mixed combination for such joint-endpoint-passing sections. Other sections fail at least one of the trace equations. Therefore no rank20 representative on the L105 open exact-character branch, including its full section space. We do not claim uniform rank22 for sections failing the joint endpoint screen. The rank-five positive endpoint controls have exact rank22. No new Hodge case.
+
+## Material frontier
+
+The exact-character gap and the scalar transmission gap are solved TOGETHER on actual smooth rank-two objects; the new substantive obstruction is the support-dependent self-pairing s theta and its compatibility with ambient beta. Replacing x2 by a differently polarized line removes the prior parity obstruction but does not remove the coefficient constraint. Do not resample Gaussian sections or weights in this positive branch. To obtain a full solution one must change the self-pairing/transfer relation itself (for example via a different regular monad with additional independent surface channels), while preserving exact character and both ordinary lifts; alternatively change the positivity/cohomology regime so the above saturation and coefficient inequality no longer apply. A candidate must be tested on its actual s-multiplication map, not just its endpoint rank. Prescribed q, L021/Route G, all-orders transport, family coverage and independent certification remain open.

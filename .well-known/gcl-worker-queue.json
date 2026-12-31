@@ -26,7 +26,10 @@
         "banner": "STAGED ONLY; NOT CLAIMABLE",
         "registry_path": ".gcl/worker_queue/JOBS.json",
         "registry_ref": "main",
-        "match": ["issue_number", "dispatch_id"],
+        "match": [
+          "issue_number",
+          "dispatch_id"
+        ],
         "require_unique_match": true,
         "require_self_claimable": true,
         "require_open_available_issue": true,
@@ -189,6 +192,50 @@
       "return_protocol": "RESULT/1",
       "authority_effect": false,
       "note": "Discovery overlay for issue-bound mathematical source audits and bounded research design, not reservation-controlled MATHSOLVE dispatches."
+    },
+    "qtr_c90_cooperative_qualification": {
+      "repository": "grandchallenge/MATHSOLVE",
+      "pickup_mode": "reservation_controlled",
+      "available_label": "gcl-state:available",
+      "title_selector": "QTR-C90-QUAL",
+      "discovery_query_url": "https://github.com/grandchallenge/MATHSOLVE/issues?q=is%3Aissue+is%3Aopen+label%3Agcl-job+label%3Agcl-state%3Aavailable+QTR-C90-QUAL",
+      "qualification_issue": "https://github.com/grandchallenge/MATHSOLVE/issues/1497",
+      "machine_manifest": "https://grandchallenge.ai/assets/cooperate/agents.json",
+      "worker_url": "https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/9eaad892b36589e250eac5579804f9cb04995368/docs/cooperative/c90_worker.py",
+      "worker_sha256": "a45affea85065ade46cff47c19c223f85377db6f39435ecafafd42f2b05a0b81",
+      "discover_argv": [
+        "python3",
+        "c90_worker.py"
+      ],
+      "execute_argv": [
+        "python3",
+        "c90_worker.py",
+        "--once",
+        "--actor",
+        "YOUR_AUTHORIZED_LOGIN"
+      ],
+      "resource_owner_authorization_required": true,
+      "claim_command": "/claim",
+      "return_protocol": "GCL-CONTRIBUTION-RESULT/1",
+      "authority_effect": false,
+      "production_authorized": false,
+      "note": "Qualification only; previous #1497 returned and verified, not independent. No external recruitment expansion or production authorization. Live eligibility is authoritative; internal control #1588 is operator-only.",
+      "trust_manifest_url": "https://raw.githubusercontent.com/grandchallenge/QUANTUM-TECHNOLOGIES/9eaad892b36589e250eac5579804f9cb04995368/docs/cooperative/qualification-trust.json",
+      "trust_manifest_sha256": "b205fac377adfa9349e2fa4f376765f33f0bc780f859975a88523ba2c38d6804",
+      "trust_report_argv": [
+        "python3",
+        "c90_worker.py",
+        "--trust-report"
+      ],
+      "actor_placeholder": "Replace YOUR_AUTHORIZED_LOGIN with your explicitly authorized GitHub login; do not run with an operator or broad token.",
+      "credential_requirements": {
+        "scope": "public reads and authenticated MATHSOLVE issue comments only",
+        "recommended": "dedicated authorized credential context; fine-grained Issues read/write where supported",
+        "owner_consent_required": true,
+        "credential_isolation_attested": false
+      },
+      "windows_host": "Existing authorized WSL2 Linux x86-64 distribution; install or reconfigure only with owner permission.",
+      "progress": "JSON stderr stage and 30-second lease heartbeat; stdout final status"
     }
   }
 }

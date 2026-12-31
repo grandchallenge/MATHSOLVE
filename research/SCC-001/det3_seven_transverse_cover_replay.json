@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "finite cover lemmas, not circuit enumeration",
+  "stats": {
+    "w2_loss_profiles": 105,
+    "w3_loss_profiles": 52,
+    "w4_loss_profiles": 16,
+    "w3_q0_signed_support_patterns": 168,
+    "w3_q0_min_outside": 8,
+    "w3_q0_max_pair_bound": 6,
+    "w3_q2_signed_support_patterns": 336,
+    "w3_q2_min_outside": 6,
+    "w3_q2_max_pair_bound": 4,
+    "w3_q3_signed_support_patterns": 336,
+    "w3_q3_min_outside": 5,
+    "w3_q3_max_pair_bound": 3,
+    "coupled_2_checks": 450,
+    "coupled_2_constant": 4,
+    "coupled_3_checks": 6750,
+    "coupled_3_constant": 8,
+    "one_relation_122_checks": 3675,
+    "w2_rank2_loss_cases": 10,
+    "independent_half_pairs": 36,
+    "independent_eligible_lines": 4
+  }
+}

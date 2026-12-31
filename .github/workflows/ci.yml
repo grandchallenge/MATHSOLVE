@@ -43,6 +43,9 @@ jobs:
       - name: Classify exact material transition
         id: classify
         run: python ci/solve_ci_impact.py
+      - name: Validate changed mathematical Markdown
+        run: |
+          python ci/math_markdown_transition.py
 
   ledgers:
     needs: impact
@@ -71,6 +74,7 @@ jobs:
           python ci/validate_lean_ci_integrity.py
           python -m unittest tests/test_lean_ci_integrity.py -v
           python -m unittest tests/test_solve_ci_impact.py -v
+          python -m unittest discover -s tests -p test_math_markdown_gate.py -v
       - name: Validate claim ledgers, programme references, and bounded tactic routing
         run: |
           python ci/validate_solve.py
@@ -290,6 +294,7 @@ jobs:
           python ci/gcl_worker_queue_project_status.py --help >/dev/null
           python ci/gcl_worker_queue.py --help >/dev/null
           python -m unittest tests/test_gcl_worker_queue.py tests/test_gcl_worker_queue_intake_binding.py -v
+          python -m unittest tests/test_qtr_qualification_archive.py -v
       - name: Validate campaign-specific intake interfaces
         if: needs.impact.outputs.campaign_ledgers_required != 'false'
         run: |

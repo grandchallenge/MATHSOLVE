@@ -38,35 +38,67 @@ The protected MATHCERT WP00 disposition remains `qualified_semantic_and_conditio
 
 ## Active Route A frontier
 
-The source ambiguity and parameter-space construction are resolved. The first open direct-route node is
+- **L084–L087:** [simple nonsplit ambient factorization and fixed-rank cross-Ext transfer](../../work_packages/HC_R021_P4_NONSPLIT_AMBIENT_EXT_TRANSFER.md). Extends L083 to arbitrary RM-line-filtered two-term complexes. Unweighted and nonempty open weighted exact-auxiliary spinors simple. Refines L080–L082 to actual rank-five simple evaluation kernel for supported rank two, canonical factorization, cross-Ext dimension150, exact stabilizer algebra and unconditional nonsplitting. E+ nonzero both-sided compensation for own ray; E_w both codomain compositions but independent tracefree source defects. Concurrent L080–L083 retained. Need different supported geometry, not presentation-only optimization.
 
-```text
-HC-R021-P4-A0d: prove D20 != empty.
-```
+- **L080–L083:** [nonsplit cross-Ext controls and exact source defect](../../work_packages/HC_R021_P4_NONSPLIT_SOURCE_DEFECT.md). Actual high-negative evaluation resolution K→Q→E has Ext²(Q,K)→Ext²(Q,Q) iso, unique codomain factorization for every direction. Full annihilation iff Delta=alpha_K−t d=0; residual removed by dual H¹ iso. Prior spinor gives nonzero two-sided cancellations, weighted exact aux target gives rank2 tracefree defects, rank3 own mixed gives rank6; K not RM-line-filtered. Symmetric-shift RM-line-filtered V uniformly excluded including unipotents. Change intrinsic geometry/genuine non-line-filtered V rather than presentation; no new rank20 object.
 
-Equivalently, construct one admissible simple Example 11.2.7 gluing for which all eight `L007` Yoneda relations vanish.
+- **L076–L079:** [weighted Clifford engineering and full mixed tests](../../work_packages/HC_R021_P4_WEIGHTED_CLIFFORD_FULL_MIXED.md). Actual new smooth weighted rank2 spinor exact auxiliary secant character, rational signature(2,3) quadric with strict positivity; T47 fixture k200 q5 before scaling. Entrywise ample-line naturality forces both mixed nonzero, exact rank22 with six ordinary lifts; weighted contracted test not claimed. Actual rank3 negative-cube control full rank18 vs own cohom12 by four-term resolution, finite P4 Euler/duality detector and no invariant incoming diagonal boundary. Original unweighted rank2 rank12 retained. Seek genuinely nonsplit ambient terms or longer curved complex admitting diagonal cancellation; exact prescribed target rank20 remains open.
 
-The direct route is
+- **L072–L075:** [quadratic support and actual paired spinor](../../work_packages/HC_R021_P4_QUADRATIC_SUPPORT_SPINOR.md). On the prescribed RM fourfold choose a new smooth quadratic divisor of class S. Direct skew matrix correction preserves the orthogonal quotient for both Hamiltonian symbols; spinor lift gives normalized rank two, c2=S²/16, no projective Gauss descent. Actual supported spinor line resolution gives full exact rank12 for own ch=2S+S³/48, six ordinary lifts. Rank3 associated control has 3S-S³/8 and both operators/ordinary lifts, full mixed open. Seek independent H³ correction with curved matrix compensation, then full exact target relations; not rank20 or Hodge closure.
 
-```text
-S_adm nonempty                         [L010]
-  -> D20 closed determinantal          [L009]
-  -> prove D20 nonempty                [A0d OPEN]
-  -> choose E in D20; rank(ob_E)=20    [A1 conditional]
-  -> all-orders obstruction-image
-     stability                         [A2 conditional]
-```
+- **L068–L071:** [full Atiyah line detection and matrix endpoint compensation](../../work_packages/HC_R021_P4_GAUSS_LINE_DETECTION.md). Every normalized Gauss pullback with both operators is trivial, by exact Koszul/Serre dual line detection and jumping divisor. All regular-boundary normal monads also excluded. Actual nonflat cotangent-tangent middle, normalized rank two c2=3S², solves both full endpoint matrices for both classes. Transfer entire Hom cochain to pure jumping line and isolate block trace: full middle equation fails for every nonzero RM direction in the displayed family. Seek genuine non-Gauss intrinsic geometry or nonregular boundary, not more parameters of excluded monads.
 
-The desired minimal-rank locus is closed, not generically open. A specialization argument is valid only if the special point remains inside the admissible/simple family and the eight relations can be checked there.
+- **L065–L067:** [curved middle endpoint realization and nested compatibility](../../work_packages/HC_R021_P4_CURVED_MIDDLE_NESTED_COMPATIBILITY.md). Actual E=G_pi⊕O² nonflat, rank-two outer G with c2=2S²; block swap scalar pairing gives h2−h1 and h1 on same section, both pure endpoint classes. Exact flattening accounts for curvature; regular semisimple B full middle/endpoint equations allow at most one direction, zero for full projections. Eight nilpotent boundary pairs exact zero; exhaustive canonical inner-block row certificates now exclude simultaneous operators for ALL non-scalar self-adjoint B, independent of outer boundary. Seek new nonflat geometry outside nested mechanism; no actual pair or target.
 
-High-value routes to `A0d` are:
+- **L063/L064:** [nonsplit symplectic middle variation](../../work_packages/HC_R021_P4_NONSPLIT_MIDDLE_VARIATION.md). Actual nonzero-c2 rank-two monads with independent RM unipotent blocks: coupled endpoint coefficients exclude simultaneous operators. Indecomposable three-symmetric-coefficient middle: scalar endpoint pairing zero, every nonzero direction excluded. Both are actual section families; no new positive operator or exact target. Try nonflat middle geometry with compensating contracted curvature, not rank escalation.
 
-1. construct a symmetric or otherwise tractable admissible gluing point and evaluate the eight relations;
-2. specialize within `S_adm` to a calculable point while preserving simplicity/admissibility;
-3. prove the eight relative Yoneda sections vanish identically on a parameter component;
-4. find a non-naive finite autoequivalence symmetry forcing the eight relations, linking Route A with Route G.
+- **L060–L062:** [actual pencil variation and moving Bott controls](../../work_packages/HC_R021_P4_PENCIL_VARIATION_BOTT_CONTROLS.md). High-positive presentation graph Koszul yields all jet corrections from global trace-free matrices; globally liftable residue iff actual contracted operator. Every L023 general-position exact-character pencil fails combined lifting for any nonzero symbol. Actual nonzero-Chern rank-two Bott pencils vary with nondegenerate characteristic direction; exactly one moving successful symbol, no pair. General trivial-middle symplectic normal monads excluded for simultaneous contraction. Change normalized bundle, not presentation; both lifts then full eight relations.
 
-The simplest pure transitive-translation strategy is now pruned by `L011`: dimension forcing only remains numerically possible at `(q,N)=(1,2)`, and full invariant-`Ext^2` semiregularity is excluded for `qN>=4`.
+- **L057–L059:** [intrinsic pencil obstruction spaces](../../work_packages/HC_R021_P4_INTRINSIC_PENCIL_OBSTRUCTION_SPACES.md). Pointwise residue iff both displacements annihilate W_p, exactly degree -2 relative-cohomology contribution for high-A fixed G, with cubic lower bound. Global lifting iff both annihilate enlarged W_p^lift, at most 18 additional dimensions. Final jet defect in H0(Q² L) modulo determinant-preserving variations of M, exact local/global criterion. No new target pencil evaluation. Seek same-object nonzero-character solution of all three tests and full eight relations.
+
+- **L054–L056:** [intrinsic common annihilators and determinantal pencils](../../work_packages/HC_R021_P4_INTRINSIC_DETERMINANTAL_PENCILS.md). Nonsplit R has full common annihilators but fails joint generator equation. Smooth special determinantal Z with genuinely intrinsic quotient line gives actual simultaneous residues and first jets at rank two, using known zero-Chern G; Delta=0. Exact rank-two target is pushed pencil fiber class i_*A²+S³/12+kq H³/3; explicit ambient projection, Hodge index inequality and primitive square. Existing L018 auxiliary-ray normalized bundle yields actual exact-character pencil, retaining its six ordinary relations and known L023 full mixed failure; seek same-object paired polar/jet realization and full eight relations.
+
+- **L051–L053:** [joint residue annihilation and geometric threshold](../../work_packages/HC_R021_P4_JOINT_RESIDUE_ANNIHILATION.md). Both matrix residue equations force all h_i cup e and h_i s_j zero. Ambient-extendable syzygies excluded without full-image hypothesis; actual high-B residue requires Hom(L,R)=0. Rank-four actual quotient data satisfy both matrix cup equations for one symbol only. General sufficiently positive Z with fixed R and d<r<=2d cannot have two actual residues; special Z, varying R, intrinsic quotients remain open. No positive simultaneous residue or operator.
+
+- **L049/L050:** [higher-rank cup realization and quotient-residue trace](../../work_packages/HC_R021_P4_HIGHER_RANK_CUP_RESIDUE.md). Actual rank-four ambient syzygy R0 and six nonextendable generators realize entire joint 12-dimensional cup span on genuine RM; rank-six transform positive discriminant degree, not target. Global residue needs both generator and quotient matrix identities. For ambient syzygies whose extendable maps already realize full joint image, extra correction boundary forced zero; incompatible ambient and quotient ranks exclude even one nonzero symbol. No NS assumption. Seek intrinsically nonextendable corrections satisfying both residue equations, then first jets.
+
+- **L046–L048:** [normal-line cancellation sectors and first-jet test](../../work_packages/HC_R021_P4_CANCELLATION_SECTORS_AND_JETS.md). Conditional on block-scalar NS, only O and L line differences can contribute to diagonal cancellation; tracing arbitrary split-line extension sectors excludes positive target even for one symbol. Non-horizontal elementary transforms admit an exact polar coefficient/first-jet criterion; extended quotient boundary factors through joint cup, and sufficiently positive extended line quotients (r>=3) fail. Seek higher-rank or intrinsic quotient data passing full image and first-jet tests. Verify NS hypothesis on individual source.
+
+- **L044/L045:** [primitive RM paired control](../../work_packages/HC_R021_P4_PRIMITIVE_RM_PAIRED_CONTROL.md). Trace-zero block divisor classes on irrational RM E^4 comparison give actual paired line objects; rank16 for every integral q, rank4 at square q, exact character and simple pair by graph corrections. Both residues nonzero, zero common boundary; extra NS classes not supplied on fixed Jacobian; ordinary line summand obstruction persists. Seek higher-rank primitive characteristic data on fixed source.
+
+- **L041–L043:** [Hamiltonian category and modifications](../../work_packages/HC_R021_P4_HAMILTONIAN_CATEGORY_MODIFICATIONS.md). No common invariant proper support; horizontal maps constant rank, actual paired operator category neutral Tannakian. Non-horizontal divisor elementary transform of trivial bundle needs boundary image containing both tensor spans; actual nonextendable quotient-data family fails. Simple nonsplit rank-two paired-operator control exists but zero Chern classes/residues. Seek simple with nonzero ch2.
+
+- **L039/L040:** [cotangent coupling obstruction](../../work_packages/HC_R021_P4_COTANGENT_COUPLING_OBSTRUCTION.md). Conormal pure-tensor kernel excludes K and dual for any nonzero contracted symbol, and every extension of O by K. Actual cotangent-tangent extensions with arbitrary constant multiplicity have wedge reverse maps; exterior cup compatibility forces both zero, excluding simultaneous operators. Wrong character, no general non-scalar exclusion. Seek non-ambient intrinsic graded geometry or other support.
+
+- **L037/L038:** [normal-line tower Lie rigidity](../../work_packages/HC_R021_P4_NORMAL_TOWER_LIE_RIGIDITY.md). Exact adjacent equation [E,b]=-ell J is sufficient as well as necessary by Kodaira; arbitrary adjacent gluing realizable. Two independent symbols force trivial grading by finite-dimensional sl2 adjoint weight argument. Symmetric powers of intrinsic L031 control give actual one-direction towers at any depth. No general filtration exclusion. Seek non-scalar graded geometry or other support.
+
+- **L035/L036:** [nilpotent reverse realization and subquotient test](../../work_packages/HC_R021_P4_NILPOTENT_REVERSE_REALIZATION.md). Genuine RM G0 has independent nonzero compatible radical maps; paired midpoint twists match exact q character with nonsemisimple global algebra. Strictly upper reverse maps force incompatible inner extension compositions, so every outer extension in L036 fails simultaneous partial operators. Seek distinct or genuinely multi-level graded objects; no full rank or six ordinary lifts established.
+
+- **L033/L034:** [reverse-morphism trace radical](../../work_packages/HC_R021_P4_REVERSE_MORPHISM_TRACE_RADICAL.md). Simultaneous operators imply ell1 b2=ell2 b1 and categorical trace-radical maps, excluding semisimple common half-normal twists. Actual mixed-sign simple nonsplit graded construction matches exact target character at q itself; every extension fails every nonzero contracted symbol, six ordinary lifts unproved. Seek distinct/nonsemisimple graded objects and viable reverse maps before searching e.
+
+- **L030–L032:** [relational extension realization](../../work_packages/HC_R021_P4_RELATIONAL_EXTENSION_REALIZATION.md). Exact composition equations for an actual extension and reverse partial operator maps. Genuine RM intrinsic one-direction control has nonzero conormal boundary ±j(epsilon(e)), one nonzero residue, six ordinary lifts, wrong character; both directions impossible for two-level block-scalar line extensions even with multiplicity. No target simultaneous realization. Seek higher-rank graded constituents, solve both diagonal and upper residual equations.
+
+- **L028/L029:** [ambient realization and genuine RM obstruction](../../work_packages/HC_R021_P4_AMBIENT_RESIDUE_REALIZATION.md). Actual coupled nonzero residues on split surface-product control, common boundary zero, via ambient skew Kodaira–Spencer bridge; not target character/full mixed vanishing. Stable ambient determinant-trivial restriction with H²(End_0 G(-S))=0 cannot meet all eight relations in irrational RM (pure-block HYM/holonomy/Galois flatness). Seek intrinsic realization, possibly nonzero common boundary, or other ambient/support/Route G regime.
+
+- **L026/L027:** [Hamiltonian residue coupling](../../work_packages/HC_R021_P4_HAMILTONIAN_RESIDUE_COUPLING.md). For any target smooth-divisor bundle both Atiyah projections are nonzero; mixed vanishing requires both nonzero residues modulo global restrictions. Exact coupled compatibility via difference of Koszul boundary maps. Surjective restriction rejects the corresponding mixed direction, Gauss-only classes miss H³. No realization or rank-20 claim.
+
+- **L024/L025 (2026-12-04):** [intrinsic monads and incident-residue obstruction](../../work_packages/HC_R021_P4_INTRINSIC_MONAD_OBSTRUCTION.md). A genuinely nonambient normal-derivative monad matches the character and lifts six ordinary directions. Its split middle-term projector still detects a mixed obstruction: rank 22 for generic residue, at least 21 for all nonzero residues. The criterion excludes the specified positive split rank-two RM family with 2C-S ample. Seek intrinsically coupled nonsplit terms or different support, not enlarged Serre or split monads. External October rStation manuscript overlap recorded, no priority claim.
+
+- **L023 (2026-12-04):** [general-position Serre rank-22 proof](../../work_packages/HC_R021_P4_SERRE_GENERAL_POSITION_RANK22.md). A restriction-lifting argument on the reduced union of small divisors proves P_* injective, hence both mixed classes independent and exact rank 22. A3-MIX closed negatively for this general-position family, not arbitrary degenerations or all rank-two bundles. Seek a different object; preserve L021 and Route G.
+
+- **L020–L022 (2026-12-04):** [Serre bundle endomorphism and mixed test](../../work_packages/HC_R021_P4_SERRE_ENDOMORPHISM_AND_MIXED_TEST.md). The L018 family is unstable and nonsimple, with explicit square-zero endomorphism space; Markman Q11.2.2 does not require simplicity. Rational similitude diag(m,1) identifies source period components under q=m²q0 and gives pointwise isogeny comparison; no integral marking or global carrier claim. Mixed vanishing implies two explicit restriction-cokernel classes P_*h_i vanish. Their rank is evaluated by L023 on the general-position subfamily: two.
+
+- **L018/L019 (2026-12-04):** [rank-two Serre bundle construction](../../work_packages/HC_R021_P4_SERRE_BUNDLE_CONSTRUCTION.md). Disjoint complementary complete intersections yield an actual indecomposable rank-two bundle with required ch(E) for q=(6ell)^2 q0; six ordinary directions vanish by lifting the entire oriented extension. Initially rank 20..22; L020–L023 resolve nonsimplicity, rational isogeny comparison and the general-position mixed rank (22).
+
+- L012–L015, previously retained as candidates, are internally adjudicated for Solve research use under the current role-scoped review policy. They are not certified.
+- L012 rules out all pure transitive-translation dimension-forcing exceptions by the exact RM bound.
+- L013/L014 give rank(ob_E)>=22 for exposed curve support, even arbitrarily thickened. The finite-incidence Example 11.2.7 family is excluded from D20: A0d closed negatively at Solve level.
+- L015 forces torsion-free F on a smooth reduced divisor to be locally free if both mixed classes vanish; rank one fails the target Chern character.
+- L016 gives global differential operators on End(F) along both Hamiltonian directions and computes the exact two-dimensional kernel of the resulting linear discriminant tests. The required discriminant belongs to that kernel.
+- L017 excludes a line-bundle direct summand if all eight relations vanish and gives a rank-two numerical interface: S=kD, N=2k, c1(F)=i^*S, i_*c2(F)=S^3/3+NqH^3/6, ch4 automatic.
+- A3 is the new direct-route frontier: construct or exclude a nonsplit higher-rank bundle with the numerical target and actual global partial connections; test all eight L007 relations. Consider alternative rays and singular/thickened supports separately. First-order success would still require A2 all-orders stability.
+
+Read [internal adjudication and source crosswalk](../../work_packages/HC_R021_INTERNAL_ADJUDICATION_20261203.md) and [global partial-connection result](../../work_packages/HC_R021_P4_GLOBAL_PARTIAL_CONNECTION.md). The November 2026 external preprint overlaps the reduced-curve exclusion and explicitly leaves smooth-divisor bundles; no novelty claim.
 
 ## Parallel Route G frontier
 
@@ -99,14 +131,36 @@ Perry's worked Markman application concerns the earlier abelian-sixfold construc
 - Markman, arXiv:2502.03415, Lemma 8.3.4, Remark 8.3.5, Proposition 8.3.9, Section 9.3.
 - Perry, arXiv:2604.00511v2, Theorems 1.2 and 6.3.
 
+- **L088:** [isogeny-stable semihomogeneous exclusion](../../work_packages/HC_R021_P4_ISOGENY_SEMIHOMOGENEOUS_EXCLUSION.md). RM-slope semihomogeneous-filtered two-term resolutions excluded; high-negative kernels outside this category.
+- **L089–L090:** [Serre-dual defect probes](../../work_packages/HC_R021_P4_SERRE_DUAL_DEFECT_PROBES.md). Rank20 nondegenerate ambient core, isotropic residuals, exact intrinsic normal edge and missing-probe quotient.
+
+- **L091:** [mixed normal edge and calibrated intrinsic probes](../../work_packages/HC_R021_P4_SPINOR_NORMAL_EDGE_EVALUATION.md). Normal edge equals contracted normalized Atiyah class; negative rank3 control has six normal-zero intrinsic defects with explicit dual detector recipe.
+- **L092:** [weighted normal defect](../../work_packages/HC_R021_P4_WEIGHTED_NORMAL_EDGE.md). Both weighted mixed directions have independent nonzero normal edges; endpoint transgression cannot remove middle line curvature.
+- **L093:** [rank-two symplectic cancellation](../../work_packages/HC_R021_P4_RANK_TWO_DUALITY_CANCELLATION.md). For actual normalized determinant-trivial rank2 and half-normal support, normal vanishing is sufficient for full cohomologically annihilating mixed vanishing by shifted transpose and scalar averaging. No rank20 target object yet.
+
+- **L094–L096:** [HM exact-character non-line spinor](../../work_packages/HC_R021_P4_CURVED_HM_SPINOR.md), [actual incoming vanishing](../../work_packages/HC_R021_P4_CURVED_HM_COHOMOLOGY.md), [nonambient transfer equations](../../work_packages/HC_R021_P4_CURVED_MIDDLE_TRANSFER.md). HM branch exact rank22.
+- **L097–L098:** [charge-one nonzero incoming cohomology](../../work_packages/HC_R021_P4_NULL_CORRELATION_INCOMING.md), [endpoint cup screen](../../work_packages/HC_R021_P4_ENDPOINT_CUP_SCREEN.md). Nonzero group is insufficient: split/single-window finite pushforward has self-Ext² zero, and scalar endpoint products vanish. Charge-one rank22 for ordinary-lifting sections.
+- **L099:** [explicit charge-two two-window monad](../../work_packages/HC_R021_P4_TWO_WINDOW_MONAD.md). Actual one-window rank22 control; two-window geometry on exact auxiliary ray, six lifts for product sections which fail the endpoint cup. Full-section cup-map frontier remains open.
+
+- **L100–L101:** [exact two-window scalar vanishing and late-window factorization](../../work_packages/HC_R021_P4_TWO_WINDOW_SCALAR_VANISHING.md). Every nondegenerate two-window RM pushforward has self-Ext² zero; all regular L099 sections fail both mixed tests. Further late windows do not suffice for P0 with H²(P0)=0.
+- **L102:** [earlier-window surface cup](../../work_packages/HC_R021_P4_EARLY_WINDOW_SURFACE_CUP.md). Actual first monad on earlier mixed branch; identify H²(PM) with H²(Z,(M-2C)|Z), dual scalar image by surface products and canonical boundary. Regular full sections not yet constructed.
+- **L103–L104:** [Gaussian lifts](../../work_packages/HC_R021_P4_GAUSSIAN_ENDPOINT_TRANSMISSION.md), [rank-five endpoint control](../../work_packages/HC_R021_P4_GAUSSIAN_RANK_FIVE_CONTROL.md). Actual smooth normalized rank2 on genuine RM X; six ordinary lifts and dual scalar cup image e1∧W+e3∧W contains both pure RM directions. Character has independent negative H³ but residual D³; exact ansatz impossible for odd T. Full mixed normal cancellation not claimed.
+
+- **L105:** [asymmetric exact-character Gaussian spinors](../../work_packages/HC_R021_P4_ASYMMETRIC_GAUSSIAN_EXACT_CHARACTER.md). Actual smooth rank2 exact auxiliary ray, six ordinary lifts and joint rank-five endpoint transmission; bypasses odd-trace equal-line conic.
+- **L106–L107:** [normalized double Koszul residue](../../work_packages/HC_R021_P4_GAUSSIAN_SURFACE_RESIDUE.md), [actual Gaussian T1/T2 compatibility](../../work_packages/HC_R021_P4_GAUSSIAN_TRANSFER_COMPATIBILITY.md). theta=-2/(x0 x1 x2²); s theta=3 p0∧p1. Combined trace and surface transfer require beta=-m² for joint cancellation.
+- **L108:** [full-section exclusion](../../work_packages/HC_R021_P4_GAUSSIAN_FULL_SECTION_EXCLUSION.md). Actual beta+m²>0, joint endpoint controls rank22 on L105; all full sections on stated positive asymmetric branch saturated by two Gaussian types plus G. No simultaneous normal cancellation.
+
+- **L109:** [coupled two-surface first monad](../../work_packages/HC_R021_P4_COUPLED_TWO_SURFACE_MONAD.md). Actual regular symplectic rank4, two balanced surface projections, exact auxiliary character at T47 conditional on regular second support.
+- **L110:** [intersection lifting and residual quotient](../../work_packages/HC_R021_P4_TWO_SURFACE_INTERSECTION_CUP.md). Both projected scalar actions zero for all full sections; H² surjects to surface groups with residual Q12=coker(S1+S2→H0(B0,L12)). Rank and scalar action of Q12 open.
+- **L111:** [support and point residue tests](../../work_packages/HC_R021_P4_TWO_SURFACE_SUPPORT_TEST.md). Standard ample-factor contraction subsystem forces quadratic divisor singular on finite intersection; full-section bottom values must satisfy four explicit Koszul residue annihilation maps.
+
+- **L112–L113:** [actual intersection interpolation](../../work_packages/HC_R021_P4_INTERSECTION_INTERPOLATION.md), [exact necessary residue rank](../../work_packages/HC_R021_P4_INTERSECTION_RESIDUE_RANK.md). On general L109 fixture/common scales Q12=0, all full scalar cups zero. Conditional independent mixed normal defects exclude rank20 regardless of smooth second support. Four residue equations have maximal joint rank 4h and large kernel, not a global lift. Exceptional choices not excluded; necessary dual rank-drop relation specified.
+
+- **L114–L115:** [exceptional curve residue](../../work_packages/HC_R021_P4_EXCEPTIONAL_CURVE_RESIDUE.md), [third surface identification](../../work_packages/HC_R021_P4_EXCEPTIONAL_THIRD_SURFACE.md). Actual regular aligned exceptional first monad x1=z0 p,x3=y0 p_prime. Q12 dual exactly (x0x2)^-1 E(L), dimension h. Third surface determinant identifies all Q12; its sections lift ambiently so full scalar action zero, conditional rank>=22. Other exceptional choices open.
+
 ## Smallest safe next tranche
 
-Attack `P4-A0d` directly. General HKR/Atiyah theory supplies only the known inclusion `ker(ob_E) subset ker(c_ch(E))`; it does not make `D20` automatically nonempty. Therefore pursue one of two concrete routes:
-
-1. test the exceptional transitive-symmetry case `(q,N)=(1,2)` only if the source-admissible curve-class construction can actually realize `N=2`; or
-2. construct a different symmetry-controlled/specialized admissible point of `S_adm` and compute the eight `L007` Yoneda relations there.
-
-Do not infer Yoneda vanishing from the common Chern character or from finite equivariance alone.
+The aligned exceptional L114 branch has nonzero Q12 but zero full scalar action by the third determinant projection. Do not simply increase its dimension or attempt generic regular second support. Change the index regime for third target Dstar=A-2J and complementary L=4J-A to allow nonambient surface product-boundary data, with fresh characteristic, actual regular first and second support, cohomology and scalar-map checks. Alternatively engineer nonaligned exceptional point relations not explained by this third surface. Require six ordinary lifts and both actual normal contractions, then L093 before rank20. Prescribed q, L021/Route G, all-orders and family coverage remain open; no new Hodge case.
 
 ## Material dependencies and boundaries
 
@@ -114,7 +168,7 @@ Do not infer Yoneda vanishing from the common Chern character or from finite equ
 - geometric category remains smooth projective complex varieties;
 - the target remains the Hodge-generic CM4 locus only;
 - Chern-character contraction is not the object-specific Atiyah obstruction map;
-- rank `20` is a closed determinantal condition whose nonemptiness must be proved;
+- rank `20` is a closed determinantal condition on the specified Ext strata; the finite-incidence family is excluded, and a different object must be found;
 - the universal gluing is constituent-wise over labeled incidence schemes, not an identification of the full direct-sum fiber with a line;
 - first-order restricted semiregularity is not an all-orders deformation theorem;
 - finite equivariance is not weak equivariant semiregularity;
@@ -127,4 +181,4 @@ Do not infer Yoneda vanishing from the common Chern character or from finite equ
 
 Stop or re-plan only for a material source correction; evidence that the selected target is known or vacuous; a genuine obstruction to both Route A and Route G; contradiction of the exact target formulation; a reserved INTELLECT transition; authentication or safety failure; or material theorem closure.
 
-`D20` nonemptiness is the current mathematical frontier, not a governance stop.
+A3 higher-rank construction or exclusion is the current mathematical frontier, not a governance stop.
