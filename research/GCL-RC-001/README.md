@@ -86,3 +86,5 @@ Run Python 3.12 with mpmath 1.3.0 and assertions enabled. [Recorded output](resu
 The first implementation used $2k$ in place of $2n$ in the distinguished-site recurrence and returned 75% for the uniform six-site case. Discard that run. The corrected calculation restores 60/70, checks direct unordered cycle partitions through size 20 and tests every binary split through 100. No claim of priority, physical discovery, or certification.
 
 **WP03 question.** Can a justified gapless local process escape the bounded-weight obstruction? Keep the constant mode explicit. Compare a common small mass taken to zero before and after increasing size. Report the normalization per component and reject any connected preference that comes solely from deleting one zero mode per component. No change of ensemble without a separate control. Space, gravitation and both cosmological sectors remain open.
+
+**[WP03 result and replay](WP03.md)** · With all constant modes retained, no positive mass schedule selects typical connectivity. The proof extends to positive semidefinite transfer operators.
