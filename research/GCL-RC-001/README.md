@@ -88,3 +88,5 @@ The first implementation used $2k$ in place of $2n$ in the distinguished-site re
 **WP03 question.** Can a justified gapless local process escape the bounded-weight obstruction? Keep the constant mode explicit. Compare a common small mass taken to zero before and after increasing size. Report the normalization per component and reject any connected preference that comes solely from deleting one zero mode per component. No change of ensemble without a separate control. Space, gravitation and both cosmological sectors remain open.
 
 **[WP03 result and replay](WP03.md)** · With all constant modes retained, no positive mass schedule selects typical connectivity. The proof extends to positive semidefinite transfer operators.
+
+**[WP04 · Dynamic selection](WP04.md)** · A ring can persist through many clock ticks and survive only one successful rewire before it breaks. Compare strictly local moves, unrestricted contacts and four catalytic sites.
